@@ -1,20 +1,30 @@
 import { Routes, Route } from 'react-router-dom';
-
-function Home() {
-    return (
-        <div className="container py-5">
-            <h1>Holidaze</h1>
-            <p className="text-body-secondary">Find your next getaway with Holidaze!</p>
-            <button className="btn btn-primary me-2">Search</button>
-            <button className="btn btn-warning">Book Now</button>
-        </div>
-    );
-}
+import Layout from './components/layout/Layout';
+import HomePage from './pages/HomePage';
+import VenuePage from './pages/VenuePage';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import ProfilePage from './pages/ProfilePage';
+import ManageVenuesPage from './pages/ManageVenuesPage';
+import VenueFormPage from './pages/VenueFormPage';
+import BookingConfirmedPage from './pages/BookingConfirmedPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
     return (
         <Routes>
-            <Route path="/" element={<Home />} />
+            <Route element={<Layout />}>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/venues/:id" element={<VenuePage />} />
+                <Route path="/booking-confirmed" element={<BookingConfirmedPage />} />
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/register" element={<RegisterPage />} />
+                <Route path="/profile" element={<ProfilePage />} />
+                <Route path="/manage" element={<ManageVenuesPage />} />
+                <Route path="/manage/new" element={<VenueFormPage />} />
+                <Route path="/manage/:id/edit" element={<VenueFormPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+            </Route>
         </Routes>
     );
 }
