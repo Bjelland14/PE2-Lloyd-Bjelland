@@ -1,7 +1,8 @@
 export default function ManageVenuesPage() {
     return (
-        <div className="container py-5">
-            <h1>Manage Venues</h1>
+        <div className="mx-auto max-w-7xl px-6 py-12">
+            <h1 className="text-4xl">Manage Venue </h1>
+        
         </div>
     );
 }

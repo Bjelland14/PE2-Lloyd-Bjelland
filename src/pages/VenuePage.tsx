@@ -1,7 +1,8 @@
 export default function VenuePage() {
     return (
-        <div className="container py-5">
-            <h1>Welcome to the VenuePage</h1>
+        <div className="mx-auto max-w-7xl px-6 py-12">
+            <h1 className="text-4xl">Venue Page</h1>
+        
         </div>
     );
 }

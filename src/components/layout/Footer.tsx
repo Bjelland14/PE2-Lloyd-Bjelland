@@ -2,23 +2,23 @@ import { Link } from 'react-router-dom';
 
 export default function Footer() {
     return (
-        <footer className="bg-primary text-white mt-auto"> 
-            <div className="container py-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
-                <Link to="/" className="d-flex align-items-center gap-2 text-decoration-none">
-                    <span className="brand-name text-white">Holidaze</span>
+        <footer className="bg-primary text-white"> 
+            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-8">
+                <Link to="/" className="font-serif text-2xl text-white">
+                    Holidaze
                 </Link>
 
                 <nav aria-label="Footer">
-                    <ul className="list-unstyled d-flex flex-wrap gap-3 mb-0">
+                    <ul className="flex flex-wrap gap-6">
                         <li>
-                            <Link to="/" className="link-light">Venues</Link>
+                            <Link to="/" className="underline-offset-4 hover:underline">Venues</Link>
                         </li>
                         <li>
-                            <Link to="/register" className="link-light">Become a venue manager</Link>
+                            <Link to="/register" className="underline-offset-4 hover:underline">Become a venue manager</Link>
                         </li>
                     </ul>
                 </nav>
-                <p className="mb-0 small">&copy; 2026 Holidaze. All rights reserved.</p>
+                <p className="text-sm">&copy; 2026 Holidaze. All rights reserved.</p>
             </div>
         </footer>
     );

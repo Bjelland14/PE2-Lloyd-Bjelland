@@ -1,7 +1,8 @@
 export default function LoginPage() {
     return (
-        <div className="container py-5">
-            <h1>Welcome to the LoginPage</h1>
+        <div className="mx-auto max-w-7xl px-6 py-12">
+            <h1 className="text-4xl">Log in</h1>
+        
         </div>
     );
 }

@@ -1,43 +1,52 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 
-export default function Header() {
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+    `block py-2 font-medium hover:text-primary ${isActive ? 'text-primary' : 'text-ink'}`;
+
+export default function Header(){
     const [menuOpen, setMenuOpen] = useState(false);
     const closeMenu = () => setMenuOpen(false);
 
     return (
-        <header className="bg-white border-bottom">
-            <nav className="navbar navbar-expand-md container" aria-label="Main">
-                <Link to="/" className="navbar-brand d-flex align-items-center gap-2" onClick={closeMenu}>
-                    <img src="/holidazelogo.svg" alt="" width={34} height={34} />
-                    <span className="brand-name">Holidaze</span>
-                </Link>
+    <header className="bg-white border-b border-line">
+        <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between px-6 py-3" aria-label="Main">
+            <Link to="/" className="flex items-center gap-2" onClick={closeMenu}>
+                <img src="/holidazelogo.svg" alt="" width={34} height={34} />
+                <span className="font-serif text-3xl text-primary">Holidaze</span>
+            </Link>
+    
+            <button
+                className="rounded-xl border border-line p-2 md:hidden"
+                type="button"
+                aria-controls="main-menu"
+                aria-expanded={menuOpen}
+                aria-label={menuOpen ? `Close menu` : 'Open menu'}
+                onClick={() => setMenuOpen(!menuOpen)} 
+            >
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                    {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+                </svg>
+            </button>
+    
+            <div id="main-menu" className={`${menuOpen ? 'block' : 'hidden'} w-full md:block md:w-auto`}>
+                <ul className="flex flex-col gap-1 pt-3 md:flex-row md:items-center md:gap-6 md:pt-0">
+                    <li>
+                        <NavLink to="/" end className={navLinkClass} onClick={closeMenu}>Venues</NavLink>
+                    </li>    
 
-                <button
-                    className="navbar-toggler"
-                    type="button"
-                    aria-controls="main-menu"
-                    aria-expanded={menuOpen}
-                    aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-                    onClick={() => setMenuOpen(!menuOpen)}
-                >
-                    <span className="navbar-toggler-icon"></span>
-                </button>
-
-                <div id="main-menu" className={`collapse navbar-collapse ${menuOpen ? 'show' : ''}`}>
-                    <ul className="navbar-nav ms-auto align-items-md-center gap-md-3">
-                        <li className="nav-item">
-                            <NavLink to="/" end className="nav-link" onClick={closeMenu}>Venues</NavLink>
-                        </li>
-                        <li className="nav-item">
-                            <NavLink to="/register" className="nav-link" onClick={closeMenu}>Register</NavLink>
-                        </li>
-                        <li className="nav-item">
-                            <NavLink to="/login" className="btn btn-primary" onClick={closeMenu}>Log in</NavLink>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-        </header>
-    );
+                    <li>
+                        <NavLink to="/register" end className={navLinkClass} onClick={closeMenu}>Register</NavLink>
+                    </li>
+                    
+                    <li>
+                        <NavLink to="/login" className="inline-block rounded-xl bg-primary px-5 py-2.5 font-semibold text-white hover:bg-primary-dark" onClick={closeMenu}>
+                            Log in
+                        </NavLink>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+ );
 }

@@ -17,18 +17,22 @@ export default function HomePage() {
     }, []);
 
     return (
-        <div className="container py-5">
-            <h1>Welcome to the HomePage</h1>
-            <p className="text-body-secondary">Find your next getaway with Holidaze!</p>
+        <div className="mx-auto max-w-7xl px-6 py-12">
+            <h1 className="text-4xl">Welcome to the HomePage</h1>
+            <p className="mt-2 text-muted">Find your next getaway with Holidaze!</p>
 
-            {isLoading && <p>Loading venues....</p>}
-            {error && <div className="alert alert-danger" role="alert">{error}</div>}
-        
-            <ul>
+            {isLoading && <p className="mt-6">Loading venues..</p>}
+            {error && (
+                <div className="mt-6 rounded-xl bg-red-50 p-4 text-danger" role="alert">
+                    {error}
+                </div>
+            )}
+
+            <ul className="mt-6 list-disc pl-6">
                 {venues.map((venue) => (
                     <li key={venue.id}>{venue.name}</li>
                 ))}
-            </ul>    
+            </ul>
         </div>
     );
 }

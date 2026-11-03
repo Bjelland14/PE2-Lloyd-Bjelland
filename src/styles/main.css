@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #134074;
+    --color-primary-dark: #0B2A4F;
+    --color-primary-tint: #E4ECF5;
+    --color-accent: #E8A317;
+    --color-whitewash: #F5F7F8;
+    --color-ink: #1B2430;
+    --color-muted: #4B5563;
+    --color-line: #DCE2E8;
+    --color-field: #8A96A3;
+    --color-danger: #B91C1C;
+
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-serif: "DM Serif Display", Georgia, serif;
+}
+
+@layer base {
+    body {
+        @apply bg-whitewash text-ink font-sans;
+    }
+
+    h1, h2,h3 {
+        @apply font-serif;
+    }
+}
