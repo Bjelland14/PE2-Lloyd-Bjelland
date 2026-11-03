@@ -9,6 +9,7 @@ import ManageVenuesPage from './pages/ManageVenuesPage';
 import VenueFormPage from './pages/VenueFormPage';
 import BookingConfirmedPage from './pages/BookingConfirmedPage';
 import NotFoundPage from './pages/NotFoundPage';
+import ContactPage from './pages/ContactPage';
 
 export default function App() {
     return (
@@ -23,6 +24,7 @@ export default function App() {
                 <Route path="/manage" element={<ManageVenuesPage />} />
                 <Route path="/manage/new" element={<VenueFormPage />} />
                 <Route path="/manage/:id/edit" element={<VenueFormPage />} />
+                <Route path="/contact" element={<ContactPage />} />
                 <Route path="*" element={<NotFoundPage />} />
             </Route>
         </Routes>

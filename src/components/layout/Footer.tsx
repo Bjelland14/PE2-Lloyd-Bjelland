@@ -16,6 +16,10 @@ export default function Footer() {
                         <li>
                             <Link to="/register" className="underline-offset-4 hover:underline">Become a venue manager</Link>
                         </li>
+
+                        <li>
+                            <Link to="/contact" className="underline-offset-4 hover:underline">Contact</Link>
+                        </li>
                     </ul>
                 </nav>
                 <p className="text-sm">&copy; 2026 Holidaze. All rights reserved.</p>
