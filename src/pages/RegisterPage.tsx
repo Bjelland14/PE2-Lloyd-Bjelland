@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { FormEvent } from 'react';
+import type { SubmitEvent } from 'react';
 import {Link, useNavigate } from 'react-router-dom';
 import { registerUser } from '../api/auth';
 
@@ -41,7 +41,7 @@ export default function RegisterPage(){
     const [isSubmitting, setIsSubmitting] = useState(false);
 
 
-    async function handleSubmit(event: FormEvent) {
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault(); 
         setApiError('');
 
