@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getVenues } from '../api/venues';
 import type { Venue } from '../types/venue';
+import VenueCard from '../components/venues/VenueCard';
 
 
 
@@ -28,9 +29,9 @@ export default function HomePage() {
                 </div>
             )}
 
-            <ul className="mt-6 list-disc pl-6">
+            <ul className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {venues.map((venue) => (
-                    <li key={venue.id}>{venue.name}</li>
+                    <li key={venue.id}><VenueCard venue={venue} /></li>
                 ))}
             </ul>
         </div>
