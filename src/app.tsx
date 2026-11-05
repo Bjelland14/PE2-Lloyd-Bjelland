@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
+import ProtectedRoute from './components/ProtectedRoute';
 import HomePage from './pages/HomePage';
 import VenuePage from './pages/VenuePage';
 import LoginPage from './pages/LoginPage';
@@ -17,15 +18,24 @@ export default function App() {
             <Route element={<Layout />}>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/venues/:id" element={<VenuePage />} />
-                <Route path="/booking-confirmed" element={<BookingConfirmedPage />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
-                <Route path="/profile" element={<ProfilePage />} />
-                <Route path="/manage" element={<ManageVenuesPage />} />
-                <Route path="/manage/new" element={<VenueFormPage />} />
-                <Route path="/manage/:id/edit" element={<VenueFormPage />} />
                 <Route path="/contact" element={<ContactPage />} />
-                <Route path="*" element={<NotFoundPage />} />
+
+
+                <Route element={<ProtectedRoute />}>
+                    <Route path="/profile" element={<ProfilePage />} />
+                    <Route path="/booking-confirmed" element={<BookingConfirmedPage />} />   
+                </Route>
+            
+                <Route element ={<ProtectedRoute requireManager /> }>
+                    <Route path="/manage" element={<ManageVenuesPage /> } />
+                    <Route path="/manage/new" element ={<VenueFormPage /> } />
+                    <Route path="/manage/:id/edit" element={<VenueFormPage />} />
+                </Route>
+
+                <Route path="*" element={<NotFoundPage /> } />
+            
             </Route>
         </Routes>
     );

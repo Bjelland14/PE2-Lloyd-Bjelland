@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { startTransition, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 
@@ -11,10 +11,12 @@ export default function Header() {
     const { user, logout } = useAuth();
     const navigate = useNavigate();
 
-    function handleLogout() {
-        logout();
+    function handleLogout(){
         closeMenu();
-        navigate('/');
+        startTransition(() => {
+            navigate('/');
+            logout();
+        });
     }
 
     return (
