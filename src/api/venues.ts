@@ -8,3 +8,7 @@ export function getVenues(){
 export function searchVenues(query: string){
     return apiRequest<Venue[]>(`/holidaze/venues/search?q=${encodeURIComponent(query)}`);
 }
+
+export function getVenueById(id: string) {
+    return apiRequest<Venue>(`/holidaze/venues/${id}?_owner=true&_bookings=true`);
+}

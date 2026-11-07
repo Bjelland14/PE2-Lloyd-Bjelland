@@ -33,6 +33,7 @@ export default function VenueCard({ venue }: VenueCardProps) {
             <div className="flex flex-1 flex-col gap-1 p-4">
                 <div className="flex items-start justify-between gap-2">
                     <h2 className="font-serif text-xl group-hover:text-primary">{venue.name} </h2>
+                    
                     <span className="whitespace-nowrap text-sm font-semibold" aria-label={`Rating ${venue.rating} out of 5`}>
                         &#9733; {venue.rating}
                     </span>

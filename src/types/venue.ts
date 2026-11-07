@@ -1,3 +1,7 @@
+import type { Profile } from './profile';
+import type { Booking } from './booking';
+
+
 export interface Media {
     url: string;
     alt: string;
@@ -29,4 +33,6 @@ export interface Venue {
     updated: string;
     meta: VenueMeta;
     location: Location;
+    owner?:Profile;
+    bookings?: Booking[];
 }
