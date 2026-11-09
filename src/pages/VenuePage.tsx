@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getVenueById } from '../api/venues';
 import type { Venue } from '../types/venue';
+import AvailabilityCalendar from '../components/venues/AvailabilityCalendar';
 
 const facilities = [
     { key: 'wifi', label: 'Wifi' },
@@ -15,6 +16,7 @@ export default function VenuePage() {
     const [venue, setVenue] = useState<Venue | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
+
 
     useEffect(() => {
         if (!id) return;
@@ -130,8 +132,11 @@ export default function VenuePage() {
                 </div>
 
                 <aside className="h-fit rounded-xl border border-line bg-white p-6">
-                    <h2 className="text-2xl">Book your stay</h2>
-                    <p className="mt-2 text-muted">The calendar and booking form come next.</p>
+                    <h2 className="text-2xl">Availability</h2>
+                    <p className="mt-1 text-sm text-muted">Up to {venue.maxGuests} guests &middot; NOK {venue.price} / night</p>
+                    <div className="mt-4">
+                        <AvailabilityCalendar bookings={venue.bookings ?? []} />
+                    </div>
                 </aside>
             </div>
         </div>
