@@ -30,7 +30,7 @@ export default function LoginPage() {
         try {
             const user = await loginUser({ email, password });
             login(user);
-            navigate('/profile');
+            navigate(location.state?.from ?? '/profile');
         } catch (err) {
             setError((err as Error).message); 
        }  finally { 

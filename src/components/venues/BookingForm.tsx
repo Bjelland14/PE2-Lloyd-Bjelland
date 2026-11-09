@@ -28,6 +28,7 @@ export default function BookingForm({ venue }: BookingFormProps) {
                 <p className="text-muted">Log in to book this venue.</p>
                 <Link
                     to="/login"
+                    state={{ from: `/venues/${venue.id}` }}
                     className="mt-3 flex h-12 items-center justify-center rounded-xl bg-primary font-semibold text-white hover:bg-primary-dark"
                 >
                     Log in
