@@ -29,3 +29,15 @@ export function countNights(dateFrom: string, dateTo: string) {
     const ms= new Date(dateTo).getTime() - new Date(dateFrom).getTime();
     return Math.round(ms / (1000 * 60 * 60 * 24));
 }
+
+export function hasBookedNight(dateFrom: string, dateTo: string, bookedDates: Set<string>) { 
+    const current = new Date(`${dateFrom}T00:00`);
+    const end = new Date (`${dateTo}T00:00`);
+
+    while (current < end) {
+        if (bookedDates.has(toDateKey(current))) return true;
+        current.setDate(current.getDate() + 1);
+    }
+
+    return false;
+}
