@@ -24,3 +24,8 @@ export function getBookedDates(bookings: Booking[]) {
 
     return booked;
 }
+
+export function countNights(dateFrom: string, dateTo: string) {
+    const ms= new Date(dateTo).getTime() - new Date(dateFrom).getTime();
+    return Math.round(ms / (1000 * 60 * 60 * 24));
+}

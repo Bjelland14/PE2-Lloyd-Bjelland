@@ -11,3 +11,10 @@ export interface Booking {
     venue?: Venue;
     customer?: Profile;
 }
+
+export interface BookingData {
+    dateFrom: string;
+    dateTo: string;
+    guests: number;
+    venueId: string;
+}

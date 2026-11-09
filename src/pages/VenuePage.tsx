@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { getVenueById } from '../api/venues';
 import type { Venue } from '../types/venue';
 import AvailabilityCalendar from '../components/venues/AvailabilityCalendar';
+import BookingForm from '../components/venues/BookingForm';
 
 const facilities = [
     { key: 'wifi', label: 'Wifi' },
@@ -132,11 +133,12 @@ export default function VenuePage() {
                 </div>
 
                 <aside className="h-fit rounded-xl border border-line bg-white p-6">
-                    <h2 className="text-2xl">Availability</h2>
+                    <h2 className="text-2xl">Book your stay</h2>
                     <p className="mt-1 text-sm text-muted">Up to {venue.maxGuests} guests &middot; NOK {venue.price} / night</p>
                     <div className="mt-4">
                         <AvailabilityCalendar bookings={venue.bookings ?? []} />
                     </div>
+                    <BookingForm venue={venue} />
                 </aside>
             </div>
         </div>
