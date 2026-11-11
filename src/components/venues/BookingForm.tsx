@@ -65,7 +65,7 @@ export default function BookingForm({ venue }: BookingFormProps) {
                 { dateFrom, dateTo, guests, venueId: venue.id },
                 user.accessToken,
             );
-            navigate('/booking-confirmed', { state: { booking, venueName: venue.name } });
+            navigate('/booking-confirmed', { state: { booking, venue } });
         } catch (err) {
             setError((err as Error).message);
             setIsSubmitting(false);

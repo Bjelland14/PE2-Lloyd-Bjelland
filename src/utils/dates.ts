@@ -41,3 +41,12 @@ export function hasBookedNight(dateFrom: string, dateTo: string, bookedDates: Se
 
     return false;
 }
+
+export function formatDate(date: string) {
+    return new Date(date).toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC',
+    });
+}
