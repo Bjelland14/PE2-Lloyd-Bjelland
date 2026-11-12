@@ -1,8 +1,122 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useAuth } from '../hooks/useAuth';
+import { getProfileVenues } from '../api/profiles';
+import type { Venue } from '../types/venue';
+import { formatDate, getUpcomingBookings } from '../utils/dates';
+
 export default function ManageVenuesPage() {
+    const { user } = useAuth();
+    const [venues, setVenues] = useState<Venue[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState('');
+
+    useEffect(() => {
+        if (!user) return;
+        getProfileVenues(user.name, user.accessToken)
+            .then((data) => setVenues(data))
+            .catch((err: Error) => setError(err.message))
+            .finally(() => setIsLoading(false));
+    }, [user]);
+
+    const totalUpcoming = venues.reduce(
+        (sum, venue) => sum + getUpcomingBookings(venue.bookings ?? []).length,
+        0,
+    );
+
     return (
-        <div className="mx-auto max-w-7xl px-6 py-12">
-            <h1 className="text-4xl">Manage Venue </h1>
-        
+        <div className="mx-auto max-w-5xl px-6 py-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <h1 className="text-4xl">My venues</h1>
+                    {!isLoading && !error && (
+                        <p className="mt-1 text-muted">
+                            {venues.length} {venues.length === 1 ? 'venue' : 'venues'} &middot; {totalUpcoming} upcoming {totalUpcoming === 1 ? 'booking' : 'bookings'}
+                        </p>
+                    )}
+                </div>
+                <Link
+                    to="/manage/new"
+                    className="flex h-12 items-center rounded-xl bg-primary px-6 font-semibold text-white hover:bg-primary-dark"
+                >
+                    + Create venue
+                </Link>
+            </div>
+
+            {isLoading && <p className="mt-6">Loading venues...</p>}
+            {error && (
+                <div className="mt-6 rounded-xl bg-red-50 p-4 text-danger" role="alert">
+                    {error}
+                </div>
+            )}
+
+            {!isLoading && !error && venues.length === 0 && (
+                <p className="mt-6">You have not added any venues yet.</p>
+            )}
+
+            <ul className="mt-8 space-y-6">
+                {venues.map((venue) => {
+                    const image = venue.media[0];
+                    const place = [venue.location.city, venue.location.country].filter(Boolean).join(', ');
+                    const upcoming = getUpcomingBookings(venue.bookings ?? []);
+
+                    return (
+                        <li key={venue.id} className="overflow-hidden rounded-2xl border border-line bg-white">
+                            <div className="flex flex-col sm:flex-row">
+                                {image ? (
+                                    <img
+                                        src={image.url}
+                                        alt={image.alt || venue.name}
+                                        className="h-48 w-full object-cover sm:h-auto sm:w-56"
+                                    />
+                                ) : (
+                                    <div className="flex h-48 items-center justify-center bg-primary-tint text-sm text-primary sm:h-auto sm:w-56">
+                                        No image
+                                    </div>
+                                )}
+
+                                <div className="flex flex-1 flex-col gap-4 p-5 sm:flex-row sm:items-start sm:justify-between">
+                                    <div>
+                                        <h2 className="text-2xl">
+                                            <Link to={`/venues/${venue.id}`} className="hover:underline">{venue.name}</Link>
+                                        </h2>
+                                        <p className="mt-1 text-sm text-muted">
+                                            {place || 'Location not specified'} &middot; NOK {venue.price} / night &middot; Up to {venue.maxGuests} guests
+                                        </p>
+                                    </div>
+                                    <Link
+                                        to={`/manage/${venue.id}/edit`}
+                                        className="flex h-10 items-center justify-center rounded-xl border-2 border-primary px-5 font-semibold text-primary hover:bg-primary-tint"
+                                    >
+                                        Edit
+                                    </Link>
+                                </div>
+                            </div>
+
+                            <div className="border-t border-line p-5">
+                                <h3 className="text-lg">Upcoming bookings</h3>
+                                {upcoming.length === 0 ? (
+                                    <p className="mt-2 text-sm text-muted">No upcoming bookings yet.</p>
+                                ) : (
+                                    <ul className="mt-3 divide-y divide-line">
+                                        {upcoming.map((booking) => (
+                                            <li key={booking.id} className="flex flex-wrap justify-between gap-2 py-2 text-sm">
+                                                <span className="font-semibold">{booking.customer?.name ?? 'Guest'}</span>
+                                                <span className="text-muted">
+                                                    {formatDate(booking.dateFrom)} – {formatDate(booking.dateTo)}
+                                                </span>
+                                                <span className="text-muted">
+                                                    {booking.guests} {booking.guests === 1 ? 'guest' : 'guests'}
+                                                </span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </div>
+                        </li>
+                    );
+                })}
+            </ul>
         </div>
     );
 }

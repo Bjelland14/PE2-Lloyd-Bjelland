@@ -50,3 +50,10 @@ export function formatDate(date: string) {
         timeZone: 'UTC',
     });
 }
+
+export function getUpcomingBookings(bookings: Booking[]) {
+    const today = toDateKey(new Date());
+    return bookings
+        .filter((booking) => booking.dateTo.slice(0, 10) >=today)
+        .sort((a, b) => a.dateFrom.localeCompare(b.dateFrom));
+}

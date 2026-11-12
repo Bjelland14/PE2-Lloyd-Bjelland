@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { getProfileBookings } from '../api/profiles';
 import type { Booking } from '../types/booking';
-import { formatDate, toDateKey } from '../utils/dates';
+import { formatDate, getUpcomingBookings } from '../utils/dates';
 import AvatarForm from '../components/profile/AvatarForm';
 
 export default function ProfilePage() {
@@ -22,10 +22,7 @@ export default function ProfilePage() {
 
     if (!user) return null;
 
-    const today = toDateKey(new Date());
-    const upcoming = bookings
-        .filter((booking) => booking.dateTo.slice(0, 10) >= today)
-        .sort((a, b) => a.dateFrom.localeCompare(b.dateFrom));
+    const upcoming = getUpcomingBookings(bookings);
 
     return (
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-8 lg:grid-cols-3">
@@ -49,9 +46,9 @@ export default function ProfilePage() {
                     <h1 className="mt-3 text-2xl">{user.name}</h1>
                     <p className="text-sm text-muted">{user.email}</p>
                     <p className="mt-3 inline-block rounded-full bg-primary-tint px-3 py-1 text-sm font-semibold text-primary">
-                        {user.venueManager ? 'Venue manager' : 'Customer'}                        
+                        {user.venueManager ? 'Venue manager' : 'Customer'}
                     </p>
-                    <AvatarForm/>
+                    <AvatarForm />
                 </div>
             </aside>
 
