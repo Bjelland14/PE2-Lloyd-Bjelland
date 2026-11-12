@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth';
 import { getProfileBookings } from '../api/profiles';
 import type { Booking } from '../types/booking';
 import { formatDate, toDateKey } from '../utils/dates';
+import AvatarForm from '../components/profile/AvatarForm';
 
 export default function ProfilePage() {
     const { user } = useAuth();
@@ -48,8 +49,9 @@ export default function ProfilePage() {
                     <h1 className="mt-3 text-2xl">{user.name}</h1>
                     <p className="text-sm text-muted">{user.email}</p>
                     <p className="mt-3 inline-block rounded-full bg-primary-tint px-3 py-1 text-sm font-semibold text-primary">
-                        {user.venueManager ? 'Venue manager' : 'Customer'}
+                        {user.venueManager ? 'Venue manager' : 'Customer'}                        
                     </p>
+                    <AvatarForm/>
                 </div>
             </aside>
 
