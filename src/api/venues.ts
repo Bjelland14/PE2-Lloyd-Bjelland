@@ -1,5 +1,5 @@
 import { apiRequest } from './client';
-import type { Venue } from '../types/venue';
+import type { Venue, VenueFormData } from '../types/venue';
 
 export function getVenues(){
     return apiRequest<Venue[]>('/holidaze/venues?sort=created&sortOrder=desc');
@@ -11,4 +11,12 @@ export function searchVenues(query: string){
 
 export function getVenueById(id: string) {
     return apiRequest<Venue>(`/holidaze/venues/${id}?_owner=true&_bookings=true`);
+}
+
+export function createVenue(data: VenueFormData, token: string) {
+    return apiRequest<Venue>('/holidaze/venues', {
+        method: 'POST',
+        body: data,
+        token,
+    });
 }
