@@ -2,7 +2,7 @@ import { useState, type SubmitEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { createVenue } from '../api/venues';
 import { useAuth } from '../hooks/useAuth';
-import type { Media } from '../types/venue';
+import type { Media, VenueMeta } from '../types/venue';
 
 interface FormErrors {
     name?: string;
@@ -13,6 +13,16 @@ interface FormErrors {
     images?: string;
 }
 
+const facilityOptions = [
+    { key: 'wifi', label: 'Wifi' },
+    { key: 'parking', label: 'Parking' },
+    { key: 'breakfast', label: 'Breakfast' },
+    { key: 'pets', label: 'Pets allowed' },
+] as const;
+
+const fieldsetClass = 'space-y-4 rounded-2xl border border-line bg-white p-6 [&>legend+*]:clear-both';
+const legendClass = 'float-left w-full font-serif text-2xl';
+
 export default function VenueFormPage() {
     const { user } = useAuth();
     const navigate = useNavigate();
@@ -21,10 +31,16 @@ export default function VenueFormPage() {
     const [price, setPrice] = useState('');
     const [maxGuests, setMaxGuests] = useState('');
     const [rating, setRating] = useState('0');
+    const [images, setImages] = useState<Media[]>([{ url: '', alt: '' }]);
+    const [meta, setMeta] = useState<VenueMeta>({
+        wifi: false,
+        parking: false,
+        breakfast: false,
+        pets: false,
+    });
     const [errors, setErrors] = useState<FormErrors>({});
     const [apiError, setApiError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [images, setImages] = useState<Media[]>([{ url: '', alt: '' }]);
 
     function updateImage(index: number, field: keyof Media, value: string) {
         setImages((current) =>
@@ -38,6 +54,10 @@ export default function VenueFormPage() {
 
     function removeImage(index: number) {
         setImages((current) => current.filter((_, i) => i !== index));
+    }
+
+    function toggleMeta(key: keyof VenueMeta) {
+        setMeta((current) => ({ ...current, [key]: !current[key] }));
     }
 
     function validate() {
@@ -76,7 +96,8 @@ export default function VenueFormPage() {
                     rating: Number(rating),
                     media: images
                         .filter((image) => image.url.trim())
-                        .map((image) => ({ url: image.url.trim(), alt: image.alt.trim() }))
+                        .map((image) => ({ url: image.url.trim(), alt: image.alt.trim() })),
+                    meta,
                 },
                 user.accessToken,
             );
@@ -99,8 +120,8 @@ export default function VenueFormPage() {
             <p className="mt-1 text-muted">Fields marked * are required.</p>
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-6">
-                <fieldset className="space-y-4 rounded-2xl border border-line bg-white p-6">
-                    <legend className="px-2 font-serif text-2xl">Basic info</legend>
+                <fieldset className={fieldsetClass}>
+                    <legend className={legendClass}>Basic info</legend>
 
                     <div>
                         <label htmlFor="name" className="block text-sm font-semibold">Venue name *</label>
@@ -180,8 +201,8 @@ export default function VenueFormPage() {
                     </div>
                 </fieldset>
 
-                <fieldset className="space-y-4 rounded-2xl border border-line bg-white p-6">
-                    <legend className="px-2 font-serif text-2xl">Images</legend>
+                <fieldset className={fieldsetClass}>
+                    <legend className={legendClass}>Images</legend>
 
                     {images.map((image, index) => (
                         <div key={index} className="space-y-3 rounded-xl border border-line p-4">
@@ -234,6 +255,27 @@ export default function VenueFormPage() {
                     >
                         + Add another image
                     </button>
+                </fieldset>
+
+                <fieldset className={fieldsetClass}>
+                    <legend className={legendClass}>Facilities</legend>
+
+                    <div className="grid gap-3 sm:grid-cols-2">
+                        {facilityOptions.map(({ key, label }) => (
+                            <label
+                                key={key}
+                                className="flex cursor-pointer items-center gap-3 rounded-xl border border-field px-4 py-3 has-checked:border-primary has-checked:bg-primary-tint"
+                            >
+                                <input
+                                    type="checkbox"
+                                    checked={meta[key]}
+                                    onChange={() => toggleMeta(key)}
+                                    className="h-5 w-5 accent-primary"
+                                />
+                                <span className="font-medium">{label}</span>
+                            </label>
+                        ))}
+                    </div>
                 </fieldset>
 
                 {apiError && (
