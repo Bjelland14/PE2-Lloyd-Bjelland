@@ -2,6 +2,7 @@ import { useState, type SubmitEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { createVenue } from '../api/venues';
 import { useAuth } from '../hooks/useAuth';
+import type { Media } from '../types/venue';
 
 interface FormErrors {
     name?: string;
@@ -9,6 +10,7 @@ interface FormErrors {
     price?: string;
     maxGuests?: string;
     rating?: string;
+    images?: string;
 }
 
 export default function VenueFormPage() {
@@ -22,6 +24,21 @@ export default function VenueFormPage() {
     const [errors, setErrors] = useState<FormErrors>({});
     const [apiError, setApiError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [images, setImages] = useState<Media[]>([{ url: '', alt: '' }]);
+
+    function updateImage(index: number, field: keyof Media, value: string) {
+        setImages((current) =>
+            current.map((image, i) => (i === index ? { ...image, [field]: value } : image)),
+        );
+    }
+
+    function addImage() {
+        setImages((current) => [...current, { url: '', alt: '' }]);
+    }
+
+    function removeImage(index: number) {
+        setImages((current) => current.filter((_, i) => i !== index));
+    }
 
     function validate() {
         const newErrors: FormErrors = {};
@@ -32,6 +49,12 @@ export default function VenueFormPage() {
             newErrors.maxGuests = 'Max guests must be between 1 and 100.';
         }
         if (Number(rating) < 0 || Number(rating) > 5) newErrors.rating = 'Rating must be between 0 and 5.';
+
+        const filledImages = images.filter((image) => image.url.trim());
+        if (filledImages.some((image) => !image.url.trim().startsWith('https://'))) {
+            newErrors.images = 'Image URLs must start with https://';
+        }
+
         return newErrors;
     }
 
@@ -51,6 +74,9 @@ export default function VenueFormPage() {
                     price: Number(price),
                     maxGuests: Number(maxGuests),
                     rating: Number(rating),
+                    media: images
+                        .filter((image) => image.url.trim())
+                        .map((image) => ({ url: image.url.trim(), alt: image.alt.trim() }))
                 },
                 user.accessToken,
             );
@@ -152,6 +178,62 @@ export default function VenueFormPage() {
                             {errors.rating && <p id="rating-error" className="mt-1 text-sm text-danger">{errors.rating}</p>}
                         </div>
                     </div>
+                </fieldset>
+
+                <fieldset className="space-y-4 rounded-2xl border border-line bg-white p-6">
+                    <legend className="px-2 font-serif text-2xl">Images</legend>
+
+                    {images.map((image, index) => (
+                        <div key={index} className="space-y-3 rounded-xl border border-line p-4">
+                            {image.url.startsWith('https://') && (
+                                <img src={image.url} alt="" className="h-40 w-full rounded-lg object-cover" />
+                            )}
+
+                            <div>
+                                <label htmlFor={`image-url-${index}`} className="block text-sm font-semibold">Image URL</label>
+                                <input
+                                    id={`image-url-${index}`}
+                                    type="url"
+                                    value={image.url}
+                                    onChange={(e) => updateImage(index, 'url', e.target.value)}
+                                    placeholder="https://..."
+                                    className={inputClass(errors.images)}
+                                />
+                            </div>
+
+                            <div>
+                                <label htmlFor={`image-alt-${index}`} className="block text-sm font-semibold">Alt text</label>
+                                <input
+                                    id={`image-alt-${index}`}
+                                    type="text"
+                                    value={image.alt}
+                                    onChange={(e) => updateImage(index, 'alt', e.target.value)}
+                                    placeholder="Cabin by the fjord"
+                                    className={inputClass()}
+                                />
+                            </div>
+
+                            {images.length > 1 && (
+                                <button
+                                    type="button"
+                                    onClick={() => removeImage(index)}
+                                    className="text-sm font-semibold text-danger hover:underline"
+                                >
+                                    Remove image
+                                </button>
+                            )}
+                        </div>
+                    ))}
+
+                    {errors.images && <p className="text-sm text-danger">{errors.images}</p>}
+
+                    <button
+                        type="button"
+                        onClick={addImage}
+                        className="h-11 rounded-xl border-2 border-dashed border-primary px-5 font-semibold text-primary hover:bg-primary-tint"
+                    >
+                        + Add another image
+                    </button>
                 </fieldset>
 
                 {apiError && (
