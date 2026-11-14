@@ -4,12 +4,14 @@ import { useAuth } from '../hooks/useAuth';
 import { getProfileVenues } from '../api/profiles';
 import type { Venue } from '../types/venue';
 import { formatDate, getUpcomingBookings } from '../utils/dates';
+import { deleteVenue } from '../api/venues';
 
 export default function ManageVenuesPage() {
     const { user } = useAuth();
     const [venues, setVenues] = useState<Venue[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
+    const [deletingId, setDeletingId] = useState<string | null>(null);
 
     useEffect(() => {
         if (!user) return;
@@ -18,6 +20,24 @@ export default function ManageVenuesPage() {
             .catch((err: Error) => setError(err.message))
             .finally(() => setIsLoading(false));
     }, [user]);
+
+
+    async function handleDelete(venue: Venue) {
+        if (!user) return;
+        const confirmed = window.confirm(`Are you sure you want to delete "${venue.name}"? This cannot be undone.`);
+        if (!confirmed) return;
+
+        setDeletingId(venue.id);
+        setError('');
+        try {
+            await deleteVenue(venue.id, user.accessToken);
+            setVenues((current) => current.filter((v) => v.id !== venue.id));
+        } catch (err) {
+            setError((err as Error).message);
+        } finally {
+            setDeletingId(null);
+        }
+    }
 
     const totalUpcoming = venues.reduce(
         (sum, venue) => sum + getUpcomingBookings(venue.bookings ?? []).length,
@@ -84,12 +104,24 @@ export default function ManageVenuesPage() {
                                             {place || 'Location not specified'} &middot; NOK {venue.price} / night &middot; Up to {venue.maxGuests} guests
                                         </p>
                                     </div>
-                                    <Link
-                                        to={`/manage/${venue.id}/edit`}
-                                        className="flex h-10 items-center justify-center rounded-xl border-2 border-primary px-5 font-semibold text-primary hover:bg-primary-tint"
-                                    >
-                                        Edit
-                                    </Link>
+                                    <div className="flex gap-2">
+                                        <Link
+                                            to={`/manage/${venue.id}/edit`}
+                                            aria-label={`Edit ${venue.name}`}
+                                            className="flex h-10 items-center justify-center rounded-xl border-2 border-primary px-5 font-semibold text-primary hover:bg-primary-tint"
+                                        >
+                                            Edit
+                                        </Link>
+                                        <button
+                                            type="button"
+                                            onClick={() => handleDelete(venue)}
+                                            disabled={deletingId === venue.id}
+                                            aria-label={`Delete ${venue.name}`}
+                                            className="flex h-10 items-center justify-center rounded-xl border-2 border-danger px-5 font-semibold text-danger hover:bg-red-50 disabled:opacity-60"
+                                        >
+                                            {deletingId === venue.id ? 'Deleting...' : 'Delete'}
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
 
