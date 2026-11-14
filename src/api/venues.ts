@@ -1,11 +1,11 @@
 import { apiRequest } from './client';
 import type { Venue, VenueFormData } from '../types/venue';
 
-export function getVenues(){
+export function getVenues() {
     return apiRequest<Venue[]>('/holidaze/venues?sort=created&sortOrder=desc');
 }
 
-export function searchVenues(query: string){
+export function searchVenues(query: string) {
     return apiRequest<Venue[]>(`/holidaze/venues/search?q=${encodeURIComponent(query)}`);
 }
 
@@ -19,4 +19,23 @@ export function createVenue(data: VenueFormData, token: string) {
         body: data,
         token,
     });
+}
+
+export function updateVenue(id: string, data: VenueFormData, token: string) {
+    return apiRequest<Venue>(`/holidaze/venues/${id}`, {
+        method: 'PUT',
+        body: data,
+        token,
+
+    });
+
+}
+
+export function deleteVenue(id: string, token: string) {
+    return apiRequest<void>(`/holidaze/venues/${id}`, {
+        method: 'DELETE',
+        token,
+
+    });
+
 }
