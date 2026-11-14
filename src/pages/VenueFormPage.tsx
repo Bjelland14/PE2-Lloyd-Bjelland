@@ -2,7 +2,7 @@ import { useState, type SubmitEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { createVenue } from '../api/venues';
 import { useAuth } from '../hooks/useAuth';
-import type { Media, VenueMeta } from '../types/venue';
+import type { Location, Media, VenueMeta } from '../types/venue';
 
 interface FormErrors {
     name?: string;
@@ -19,6 +19,15 @@ const facilityOptions = [
     { key: 'breakfast', label: 'Breakfast' },
     { key: 'pets', label: 'Pets allowed' },
 ] as const;
+
+const locationFields = [
+    { key: 'address', label: 'Address' },
+    { key: 'city', label: 'City' },
+    { key: 'zip', label: 'Zip code' },
+    { key: 'country', label: 'Country' },
+] as const;
+
+
 
 const fieldsetClass = 'space-y-4 rounded-2xl border border-line bg-white p-6 [&>legend+*]:clear-both';
 const legendClass = 'float-left w-full font-serif text-2xl';
@@ -37,6 +46,12 @@ export default function VenueFormPage() {
         parking: false,
         breakfast: false,
         pets: false,
+    });
+    const [location, setLocation] = useState({
+        address: '',
+        city: '',
+        zip: '',
+        country: '',
     });
     const [errors, setErrors] = useState<FormErrors>({});
     const [apiError, setApiError] = useState('');
@@ -58,6 +73,10 @@ export default function VenueFormPage() {
 
     function toggleMeta(key: keyof VenueMeta) {
         setMeta((current) => ({ ...current, [key]: !current[key] }));
+    }
+
+    function updateLocation(field: keyof Location, value: string) {
+        setLocation((current) => ({ ...current, [field]: value }));
     }
 
     function validate() {
@@ -98,6 +117,13 @@ export default function VenueFormPage() {
                         .filter((image) => image.url.trim())
                         .map((image) => ({ url: image.url.trim(), alt: image.alt.trim() })),
                     meta,
+
+                    location: {
+                        address: location.address.trim(),
+                        city: location.city.trim(),
+                        zip: location.zip.trim(),
+                        country: location.country.trim(),
+                    },
                 },
                 user.accessToken,
             );
@@ -274,6 +300,25 @@ export default function VenueFormPage() {
                                 />
                                 <span className="font-medium">{label}</span>
                             </label>
+                        ))}
+                    </div>
+                </fieldset>
+
+                <fieldset className={fieldsetClass}>
+                    <legend className={legendClass}>Location</legend>
+
+                    <div className="grid gap-4 sm:grid-cols-2">
+                        {locationFields.map(({ key, label }) => (
+                            <div key={key}>
+                                <label htmlFor={`location-${key}`} className="block text-sm font-semibold">{label}</label>
+                                <input
+                                    id={`location-${key}`}
+                                    type="text"
+                                    value={location[key]}
+                                    onChange={(e) => updateLocation(key, e.target.value)}
+                                    className={inputClass()}
+                                />
+                            </div>
                         ))}
                     </div>
                 </fieldset>
