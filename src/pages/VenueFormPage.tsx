@@ -1,6 +1,6 @@
-import { useState, type SubmitEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { createVenue } from '../api/venues';
+import { useEffect, useState, type SubmitEvent } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { createVenue, getVenueById, updateVenue } from '../api/venues';
 import { useAuth } from '../hooks/useAuth';
 import type { Location, Media, VenueMeta } from '../types/venue';
 
@@ -34,6 +34,8 @@ const legendClass = 'float-left w-full font-serif text-2xl';
 
 export default function VenueFormPage() {
     const { user } = useAuth();
+    const { id } = useParams();
+    const isEditing = Boolean(id);
     const navigate = useNavigate();
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
@@ -56,6 +58,34 @@ export default function VenueFormPage() {
     const [errors, setErrors] = useState<FormErrors>({});
     const [apiError, setApiError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isLoading, setIsLoading] = useState(isEditing);
+    const [loadError, setLoadError] = useState('');
+
+    useEffect(() => {
+        if (!id) return;
+        getVenueById(id)
+            .then((venue) => {
+                if (venue.owner?.name !== user?.name) {
+                    setLoadError('You can only edit your own venues.');
+                    return;
+                }
+                setName(venue.name);
+                setDescription(venue.description);
+                setPrice(String(venue.price));
+                setMaxGuests(String(venue.maxGuests));
+                setRating(String(venue.rating));
+                setImages(venue.media.length > 0 ? venue.media : [{ url: '', alt: '' }]);
+                setMeta(venue.meta);
+                setLocation({
+                    address: venue.location.address ?? '',
+                    city: venue.location.city ?? '',
+                    zip: venue.location.zip ?? '',
+                    country: venue.location.country ?? '',
+                });
+            })
+            .catch((err: Error) => setLoadError(err.message))
+            .finally(() => setIsLoading(false));
+    }, [id, user?.name]);
 
     function updateImage(index: number, field: keyof Media, value: string) {
         setImages((current) =>
@@ -104,29 +134,31 @@ export default function VenueFormPage() {
         setErrors(newErrors);
         if (Object.keys(newErrors).length > 0 || !user) return;
 
+        const data = {
+            name: name.trim(),
+            description: description.trim(),
+            price: Number(price),
+            maxGuests: Number(maxGuests),
+            rating: Number(rating),
+            media: images
+                .filter((image) => image.url.trim())
+                .map((image) => ({ url: image.url.trim(), alt: image.alt.trim() })),
+            meta,
+            location: {
+                address: location.address.trim(),
+                city: location.city.trim(),
+                zip: location.zip.trim(),
+                country: location.country.trim(),
+            },
+        };
+
         setIsSubmitting(true);
         try {
-            await createVenue(
-                {
-                    name: name.trim(),
-                    description: description.trim(),
-                    price: Number(price),
-                    maxGuests: Number(maxGuests),
-                    rating: Number(rating),
-                    media: images
-                        .filter((image) => image.url.trim())
-                        .map((image) => ({ url: image.url.trim(), alt: image.alt.trim() })),
-                    meta,
-
-                    location: {
-                        address: location.address.trim(),
-                        city: location.city.trim(),
-                        zip: location.zip.trim(),
-                        country: location.country.trim(),
-                    },
-                },
-                user.accessToken,
-            );
+            if (id) {
+                await updateVenue(id, data, user.accessToken);
+            } else {
+                await createVenue(data, user.accessToken);
+            }
             navigate('/manage');
         } catch (err) {
             setApiError((err as Error).message);
@@ -137,12 +169,24 @@ export default function VenueFormPage() {
     function inputClass(hasError?: string) {
         return `mt-1 h-12 w-full rounded-xl border px-4 ${hasError ? 'border-danger' : 'border-field'}`;
     }
+    if (isLoading) {
+        return <p className="mx-auto max-w-3xl px-6 py-12">Loading venue...</p>;
+    }
+
+    if (loadError) {
+        return (
+            <div className="mx-auto max-w-3xl px-6 py-12">
+                <div className="rounded-xl bg-red-50 p-4 text-danger" role="alert">{loadError}</div>
+                <Link to="/manage" className="mt-6 inline-block font-semibold text-primary underline">Back to my venues</Link>
+            </div>
+        );
+    }
 
     return (
         <div className="mx-auto max-w-3xl px-6 py-8">
             <Link to="/manage" className="font-medium text-primary hover:underline">&larr; Back to my venues</Link>
 
-            <h1 className="mt-4 text-4xl">Create venue</h1>
+            <h1 className="mt-4 text-4xl">{isEditing ? 'Edit venue' : 'Create venue'}</h1>
             <p className="mt-1 text-muted">Fields marked * are required.</p>
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-6">
@@ -333,7 +377,7 @@ export default function VenueFormPage() {
                         disabled={isSubmitting}
                         className="h-12 rounded-xl bg-primary px-8 font-semibold text-white hover:bg-primary-dark disabled:opacity-60"
                     >
-                        {isSubmitting ? 'Saving...' : 'Save venue'}
+                        {isSubmitting ? 'Saving...' : isEditing ? 'Save changes' : 'Save venue'}
                     </button>
                     <Link
                         to="/manage"
