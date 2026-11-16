@@ -5,6 +5,8 @@ import type { Venue } from '../types/venue';
 import VenueCard from '../components/venues/VenueCard';
 import { sortVenues, type SortOption } from '../utils/sortVenues';
 
+const VENUES_PER_PAGE = 12;
+
 export default function HomePage() {
     const [venues, setVenues] = useState<Venue[]>([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -12,6 +14,7 @@ export default function HomePage() {
     const [query, setQuery] = useState('');
     const [searchTerm, setSearchTerm] = useState('');
     const [sortBy, setSortBy] = useState<SortOption>('newest');
+    const [visibleCount, setVisibleCount] = useState(VENUES_PER_PAGE);
 
     async function runSearch(term: string) {
         setIsLoading(true);
@@ -20,6 +23,7 @@ export default function HomePage() {
             const results = term ? await searchVenues(term) : await getVenues();
             setVenues(results);
             setSearchTerm(term);
+            setVisibleCount(VENUES_PER_PAGE);
         } catch (err) {
             setError((err as Error).message);
         } finally {
@@ -45,6 +49,7 @@ export default function HomePage() {
     }, []);
 
     const sortedVenues = sortVenues(venues, sortBy);
+    const visibleVenues = sortedVenues.slice(0, visibleCount);
 
     return (
         <div className="mx-auto max-w-7xl px-6 py-8">
@@ -108,7 +113,10 @@ export default function HomePage() {
                         <select
                             id="sort"
                             value={sortBy}
-                            onChange={(e) => setSortBy(e.target.value as SortOption)}
+                            onChange={(e) => {
+                                setSortBy(e.target.value as SortOption);
+                                setVisibleCount(VENUES_PER_PAGE);
+                            }}
                             className="h-11 rounded-xl border border-field bg-white px-3"
                         >
                             <option value="newest">Newest</option>
@@ -140,10 +148,21 @@ export default function HomePage() {
                 )}
 
                 <ul className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {sortedVenues.map((venue) => (
+                    {visibleVenues.map((venue) => (
                         <li key={venue.id}><VenueCard venue={venue} /></li>
                     ))}
                 </ul>
+                {visibleCount < sortedVenues.length && (
+                    <div className="mt-10 flex justify-center">
+                        <button
+                            type="button"
+                            onClick={() => setVisibleCount(visibleCount + VENUES_PER_PAGE)}
+                            className="h-12 rounded-xl bg-primary px-8 font-semibold text-white hover:bg-primary-dark"
+                        >
+                            Load more venues
+                        </button>
+                    </div>
+                )}
             </section>
         </div>
     );
