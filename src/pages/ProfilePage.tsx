@@ -26,6 +26,7 @@ export default function ProfilePage() {
 
     return (
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-8 lg:grid-cols-3">
+            <title>My profile | Holidaze</title>
             <aside className="h-fit overflow-hidden rounded-2xl border border-line bg-white">
                 <div className="h-20 bg-primary" />
                 <div className="px-6 pb-6">

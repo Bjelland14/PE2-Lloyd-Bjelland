@@ -40,6 +40,7 @@ export default function LoginPage() {
 
     return (
         <div className="mx-auto max-w-md px-6 py-12">
+            <title>Log in | Holidaze</title>
             <h1 className="text-4xl">Log in</h1>
 
             {justRegistered && (

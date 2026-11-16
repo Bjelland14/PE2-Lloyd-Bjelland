@@ -47,6 +47,7 @@ export default function VenuePage() {
 
     return (
         <div className="mx-auto max-w-7xl px-6 py-8">
+            <title>{`${venue.name} | Holidaze`}</title>
             <Link to="/" className="font-medium text-primary hover:underline">&larr; Back to venues</Link>
 
             <div className="mt-4 flex flex-wrap items-end justify-between gap-4">

@@ -48,6 +48,7 @@ export default function HomePage() {
 
     return (
         <div className="mx-auto max-w-7xl px-6 py-8">
+            <title>Holidaze | Find your next getaway</title>
             <section className="relative overflow-hidden rounded-2xl bg-primary-dark">
                 <img
                     src="/hero.webp"

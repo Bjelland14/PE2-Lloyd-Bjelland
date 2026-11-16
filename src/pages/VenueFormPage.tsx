@@ -184,6 +184,7 @@ export default function VenueFormPage() {
 
     return (
         <div className="mx-auto max-w-3xl px-6 py-8">
+            <title>{isEditing ? 'Edit venue | Holidaze' : 'Create venue | Holidaze'}</title>
             <Link to="/manage" className="font-medium text-primary hover:underline">&larr; Back to my venues</Link>
 
             <h1 className="mt-4 text-4xl">{isEditing ? 'Edit venue' : 'Create venue'}</h1>

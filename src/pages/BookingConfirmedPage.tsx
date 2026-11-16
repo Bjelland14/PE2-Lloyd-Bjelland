@@ -22,6 +22,7 @@ export default function BookingConfirmedPage() {
 
     return (
         <div className="mx-auto max-w-xl px-6 py-12">
+            <title>Booking confirmed | Holidaze</title>
             <div className="rounded-2xl border border-line bg-white p-6 text-center md:p-10">
                 <div
                     className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-green-800"

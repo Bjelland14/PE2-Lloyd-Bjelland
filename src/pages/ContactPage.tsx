@@ -1,6 +1,7 @@
 export default function ContactPage(){
     return (
         <div className="mx-auto max-w-7xl px-6 py-12">
+            <title>Contact | Holidaze</title>
             <h1 className="text-4xl">Contact us</h1>
             <p className="mt-2 text-muted">Questions about a booking or your venue? Send us an email.</p>
             <a

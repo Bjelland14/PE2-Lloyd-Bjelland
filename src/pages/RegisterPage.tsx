@@ -64,6 +64,7 @@ export default function RegisterPage(){
 
 return (
     <div className="mx-auto max-w-xl px-6 py-12">
+        <title>Create an account | Holidaze</title>
         <h1 className="text-4xl">Create an account</h1>
         <p className="mt-2 text-muted">You need a stud.noroff.no email to register.</p>
 
