@@ -4,6 +4,7 @@ import { getVenueById } from '../api/venues';
 import type { Venue } from '../types/venue';
 import AvailabilityCalendar from '../components/venues/AvailabilityCalendar';
 import BookingForm from '../components/venues/BookingForm';
+import { formatPrice } from '../utils/formatPrice';
 
 const facilities = [
     { key: 'wifi', label: 'Wifi' },
@@ -54,11 +55,11 @@ export default function VenuePage() {
                 <div>
                     <h1 className="text-4xl">{venue.name}</h1>
                     <p className="mt-2 text-muted">
-                        &#9733; {venue.rating} &middot; {place || 'Location not specified'} &middot; Up to {venue.maxGuests} guests
+                    <span aria-hidden="true">&#9733;</span> {venue.rating}<span className="sr-only"> out of 5</span> &middot; {place || 'Location not specified'} &middot; Up to {venue.maxGuests} guests
                     </p>
                 </div>
                 <p className="text-xl">
-                    <span className="font-semibold">NOK {venue.price}</span> <span className="text-base text-muted">/ night</span>
+                  <span className="font-semibold">{formatPrice(venue.price)}</span> <span className="text-base text-muted">/ night</span>
                 </p>
             </div>
 
@@ -135,7 +136,7 @@ export default function VenuePage() {
 
                 <aside className="h-fit rounded-xl border border-line bg-white p-6">
                     <h2 className="text-2xl">Book your stay</h2>
-                    <p className="mt-1 text-sm text-muted">Up to {venue.maxGuests} guests &middot; NOK {venue.price} / night</p>
+                    <p className="mt-1 text-sm text-muted">Up to {venue.maxGuests} guests &middot; {formatPrice(venue.price)} / night</p>
                     <div className="mt-4">
                         <AvailabilityCalendar bookings={venue.bookings ?? []} />
                     </div>

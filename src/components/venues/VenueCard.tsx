@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Venue } from '../../types/venue';
+import { formatPrice } from '../../utils/formatPrice';
 
 interface VenueCardProps {
     venue: Venue;
@@ -44,7 +45,7 @@ export default function VenueCard({ venue }: VenueCardProps) {
                     {place || `Location not specified`} &middot; {venue.maxGuests} guests
                 </p>
                 <p className="mt-auto pt-2">
-                    <span className="font-semibold">NOK {venue.price}</span> <span className="text-muted">/ night</span>
+                    <span className="font-semibold">{formatPrice(venue.price)}</span> <span className="text-muted">/ night</span>
                 </p>
 
             </div>

@@ -4,6 +4,7 @@ import type { Venue } from '../../types/venue';
 import { createBooking } from '../../api/booking';
 import { useAuth } from '../../hooks/useAuth';
 import { countNights, getBookedDates, hasBookedNight, toDateKey } from '../../utils/dates';
+import { formatPrice } from '../../utils/formatPrice';
 
 interface BookingFormProps {
     venue: Venue;
@@ -119,7 +120,7 @@ export default function BookingForm({ venue }: BookingFormProps) {
             {nights > 0 && (
                 <p className="flex justify-between border-t border-line pt-3 font-semibold">
                     <span>Total &middot; {nights} {nights === 1 ? 'night' : 'nights'}</span>
-                    <span>NOK {total}</span>
+                    <span>{formatPrice(total)}</span>
                 </p>
             )}
 

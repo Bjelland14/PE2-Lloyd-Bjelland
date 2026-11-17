@@ -2,6 +2,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom';
 import type { Booking } from '../types/booking';
 import type { Venue } from '../types/venue';
 import { countNights, formatDate } from '../utils/dates';
+import { formatPrice } from '../utils/formatPrice';
 
 interface ConfirmationState {
     booking: Booking;
@@ -52,7 +53,7 @@ export default function BookingConfirmedPage() {
                         <p className="text-sm text-muted">
                             {booking.guests} {booking.guests === 1 ? 'guest' : 'guests'}
                         </p>
-                        <p className="mt-2 font-semibold">Total: NOK {nights * venue.price}</p>
+                        <p className="mt-2 font-semibold">Total: {formatPrice(nights * venue.price)}</p>
                     </div>
                 </div>
 

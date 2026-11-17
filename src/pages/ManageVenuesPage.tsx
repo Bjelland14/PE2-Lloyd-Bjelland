@@ -5,6 +5,7 @@ import { getProfileVenues } from '../api/profiles';
 import type { Venue } from '../types/venue';
 import { formatDate, getUpcomingBookings } from '../utils/dates';
 import { deleteVenue } from '../api/venues';
+import { formatPrice } from '../utils/formatPrice';
 
 export default function ManageVenuesPage() {
     const { user } = useAuth();
@@ -102,7 +103,7 @@ export default function ManageVenuesPage() {
                                             <Link to={`/venues/${venue.id}`} className="hover:underline">{venue.name}</Link>
                                         </h2>
                                         <p className="mt-1 text-sm text-muted">
-                                            {place || 'Location not specified'} &middot; NOK {venue.price} / night &middot; Up to {venue.maxGuests} guests
+                                            {place || 'Location not specified'} &middot; {formatPrice(venue.price)} / night &middot; Up to {venue.maxGuests} guests
                                         </p>
                                     </div>
                                     <div className="flex gap-2">
