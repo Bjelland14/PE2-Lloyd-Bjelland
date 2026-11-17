@@ -20,6 +20,7 @@ export default function VenueCard({ venue }: VenueCardProps) {
                 <img
                     src={image.url}
                     alt={image.alt || venue.name}
+                    loading="lazy"
                     onError={() => setImageFailed(true)}
                     className="h-48 w-full object-cover"
                 />
@@ -32,10 +33,11 @@ export default function VenueCard({ venue }: VenueCardProps) {
 
             <div className="flex flex-1 flex-col gap-1 p-4">
                 <div className="flex items-start justify-between gap-2">
-                    <h2 className="font-serif text-xl group-hover:text-primary">{venue.name} </h2>
+                    <h3 className="font-serif text-xl group-hover:text-primary">{venue.name}</h3>
                     
-                    <span className="whitespace-nowrap text-sm font-semibold" aria-label={`Rating ${venue.rating} out of 5`}>
-                        &#9733; {venue.rating}
+                    <span className="whitespace-nowrap text-sm font-semibold">
+                        <span aria-hidden="true">&#9733;</span> {venue.rating}
+                        <span className="sr-only"> out of 5</span>
                     </span>
                 </div>
                 <p className="text-sm text-muted">
