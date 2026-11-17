@@ -5,6 +5,7 @@ import type { Venue } from '../types/venue';
 import AvailabilityCalendar from '../components/venues/AvailabilityCalendar';
 import BookingForm from '../components/venues/BookingForm';
 import { formatPrice } from '../utils/formatPrice';
+import { useAuth } from '../hooks/useAuth';
 
 const facilities = [
     { key: 'wifi', label: 'Wifi' },
@@ -15,6 +16,7 @@ const facilities = [
 
 export default function VenuePage() {
     const { id } = useParams();
+    const { user } = useAuth();
     const [venue, setVenue] = useState<Venue | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
@@ -44,6 +46,7 @@ export default function VenuePage() {
     }
 
     const place = [venue.location.city, venue.location.country].filter(Boolean).join(', ');
+    const isOwner = !!user && user.name === venue.owner?.name;
     const [mainImage, ...otherImages] = venue.media;
 
     return (
@@ -58,9 +61,19 @@ export default function VenuePage() {
                     <span aria-hidden="true">&#9733;</span> {venue.rating}<span className="sr-only"> out of 5</span> &middot; {place || 'Location not specified'} &middot; Up to {venue.maxGuests} guests
                     </p>
                 </div>
-                <p className="text-xl">
-                  <span className="font-semibold">{formatPrice(venue.price)}</span> <span className="text-base text-muted">/ night</span>
-                </p>
+                <div className="flex flex-col items-start gap-3 sm:items-end">
+                    <p className="text-xl">
+                        <span className="font-semibold">{formatPrice(venue.price)}</span> <span className="text-base text-muted">/ night</span>
+                    </p>
+                    {isOwner && (
+                        <Link
+                            to={`/manage/${venue.id}/edit`}
+                            className="flex h-10 items-center rounded-xl border-2 border-primary px-5 font-semibold text-primary hover:bg-primary-tint"
+                        >
+                            Edit venue
+                        </Link>
+                    )}
+                </div>
             </div>
 
             {mainImage ? (
