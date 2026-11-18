@@ -55,6 +55,7 @@ export default function ContactPage(){
                     <label htmlFor="name" className="block text-sm font-semibold">Name</label>
                     <input
                         id="name"
+                        autoComplete="name"
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
@@ -69,6 +70,7 @@ export default function ContactPage(){
                     <label htmlFor="email" className="block text-sm font-semibold">Email</label>
                     <input
                         id="email"
+                        autoComplete="email"
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
