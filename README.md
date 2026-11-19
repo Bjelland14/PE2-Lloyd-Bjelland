@@ -1,75 +1,115 @@
-# React + TypeScript + Vite
+# Holidaze
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Holidaze is an accommodation booking site built with React, TypeScript and Vite, inspired by Stavanger and the west coast of Norway.Customers can browse, search and sort venues, see available dates in a calendar and book a stay. Venue managers can create, edit and delete their own venues and see upcoming bookings.The application uses the Noroff Holidaze API v2.
 
-Currently, two official plugins are available:
+This is my Project Exam 2 at Noroff.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Screenshot of Home page of holidaze here.
 
-## React Compiler
+##
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Live site: 
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Features
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### All users
+- View a list of venues with "Load more"
+- Search and sort venues
+- Venue page with images, facilities and host
+- Calendar with available and booked dates
+- Register as a customer or venue manager (stud.noroff.no email)
+- Contact form with validation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Customers
+- Log in and log out
+- Book a venue and see a confirmation page
+- View upcoming bookings on the profile page
+- Update avatar
 
-```
+### Venue managers
+- Log in and log out
+- Create, edit and delete venues
+- View upcoming bookings for their venues
+- Update avatar
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### General
+- Loading and error handling
+- Form validation with clear error messages
+- Responsive design
+- Accessibility (labels, page titles, focus styles, screen reader text)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Built With
+- React 19
+- TypeScript
+- Vite
+- React Router
+- Tailwind css
+- Noroff Holidaze API v2
+- Vercel
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Getting Started
+
+Install the dependencies:
 
 ```
+npm install
+```
+
+Create a file called `.env.local` in the root folder and add your Noroff API key:
+
+```
+VITE_API_KEY=your-api-key-here
+```
+
+Start the development server:
+
+```
+npm run dev
+```
+
+## Scripts
+
+```
+npm run dev
+npm run build
+npm run lint
+npm run preview
+```
+
+## Planning and design
+
+Kanban board:
+Roadmap:
+Figma style guide:
+Figma prototype ( Both desktop and Mobile):
+
+On the Kanban board, Backlog and Ready work as "To do", and Testing is used before a task is moved to Done. Estimate is the number of days a task is expected to take.
+
+## Testing
+
+## Validation
+
+## Notes
+
+- The contact form is a front end demo. It validates the input and shows a confirmation message, but no message is sent.
+- The API key is stored in `.env.local`, which is not committed to Github.
+
+## Resources
+* [Noroff API documentation](https://docs.noroff.dev)
+* [React documentation](https://react.dev)
+* [React Router documentation](https://reactrouter.com)
+* [Tailwind CSS documentation](https://tailwindcss.com/docs)
+
+## Credits
+Photos from Unsplash:
+* Hero image (Preikestolen): Photo by Karoline Vargdal
+* Login image (Vågen, Stavanger): Photo by Victor Malyushev
+* Register image (Lysefjorden): Photo by Victor Malyushev
+
+## AI Usage
+See AI_LOG.md for more information.
+
+## Author
+Lloyd Bjelland
