@@ -77,14 +77,14 @@ export default function VenuePage() {
             </div>
 
             {mainImage ? (
-                <div className={otherImages.length > 0 ? 'mt-6 grid gap-3 md:grid-cols-3' : 'mt-6'}>
+                <div className={otherImages.length > 0 ? 'mt-6 grid gap-3 md:h-112 md:grid-cols-3 md:grid-rows-1' : 'mt-6 md:h-112'}>
                     <img
                         src={mainImage.url}
                         alt={mainImage.alt || venue.name}
-                        className="h-80 w-full rounded-xl object-cover md:col-span-2 md:h-96"
+                        className="h-80 w-full rounded-xl object-cover md:col-span-2 md:h-full"
                     />
                     {otherImages.length > 0 && (
-                        <div className="grid gap-3">
+                        <div className="grid gap-3 md:auto-rows-fr">
                             {otherImages.slice(0, 2).map((image) => (
                                 <img
                                     key={image.url}
