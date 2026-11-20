@@ -166,9 +166,15 @@ export default function RegisterPage() {
                             {isSubmitting ? 'Creating account...' : 'Create account'}
                         </button>
 
-                        <p className="text-center text-muted">
-                            Already have an account? <Link to="/login" className="font-semibold text-primary underline">Log in</Link>
-                        </p>
+                        <div className="border-t border-line pt-6 text-center">
+                            <p className="text-muted">Already have an account?</p>
+                            <Link
+                                to="/login"
+                                className="mt-3 flex h-12 w-full items-center justify-center rounded-xl border-2 border-primary font-semibold text-primary hover:bg-primary-tint"
+                            >
+                                Log in
+                            </Link>
+                        </div>
                     </form>
                 </div>
             </div>

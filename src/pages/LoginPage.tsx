@@ -105,9 +105,15 @@ export default function LoginPage() {
                             {isSubmitting ? 'Logging in...' : 'Log in'}
                         </button>
 
-                        <p className="text-center text-muted">
-                            No account yet? <Link to="/register" className="font-semibold text-primary underline">Register here</Link>
-                        </p>
+                        <div className="border-t border-line pt-6 text-center">
+                            <p className="text-muted">No account yet?</p>
+                            <Link
+                                to="/register"
+                                className="mt-3 flex h-12 w-full items-center justify-center rounded-xl border-2 border-primary font-semibold text-primary hover:bg-primary-tint"
+                            >
+                                Create an account
+                            </Link>
+                        </div>
                     </form>
                 </div>
             </div>
