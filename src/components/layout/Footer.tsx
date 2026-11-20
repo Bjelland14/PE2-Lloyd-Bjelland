@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
+import { useAuth } from '../../hooks/useAuth';
 
 export default function Footer() {
+    const { user } = useAuth();
     return (
         <footer className="bg-primary text-white"> 
             <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-8">
@@ -13,9 +15,15 @@ export default function Footer() {
                         <li>
                             <Link to="/" className="underline-offset-4 hover:underline">Venues</Link>
                         </li>
-                        <li>
-                            <Link to="/register" className="underline-offset-4 hover:underline">Become a venue manager</Link>
-                        </li>
+                        {user ? (
+                            <li>
+                                <Link to="/profile" className="underline-offset-4 hover:underline">My profile</Link>
+                            </li>
+                        ) : (
+                            <li>
+                                <Link to="/register" className="underline-offset-4 hover:underline">Become a venue manager</Link>
+                            </li>
+                        )}
 
                         <li>
                             <Link to="/contact" className="underline-offset-4 hover:underline">Contact</Link>
@@ -27,8 +35,6 @@ export default function Footer() {
         </footer>
     );
 }
-
-
 
 
 
