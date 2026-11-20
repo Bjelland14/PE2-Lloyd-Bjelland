@@ -89,10 +89,10 @@ export default function ManageVenuesPage() {
                                     <img
                                         src={image.url}
                                         alt={image.alt || venue.name}
-                                        className="h-48 w-full object-cover sm:h-auto sm:w-56"
+                                        className="h-48 w-full object-cover sm:w-56"
                                     />
                                 ) : (
-                                    <div className="flex h-48 items-center justify-center bg-primary-tint text-sm text-primary sm:h-auto sm:w-56">
+                                    <div className="flex h-48 items-center justify-center bg-primary-tint text-sm text-primary sm:w-56">
                                         No image
                                     </div>
                                 )}
