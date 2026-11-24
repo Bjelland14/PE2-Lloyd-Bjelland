@@ -21,7 +21,6 @@ export default function VenueCard({ venue }: VenueCardProps) {
                 <img
                     src={image.url}
                     alt={image.alt || venue.name}
-                    loading="lazy"
                     onError={() => setImageFailed(true)}
                     className="h-48 w-full object-cover"
                 />
