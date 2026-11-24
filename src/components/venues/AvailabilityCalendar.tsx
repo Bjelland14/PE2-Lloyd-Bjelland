@@ -67,7 +67,7 @@ export default function AvailabilityCalendar({ bookings }: AvailabilityCalendarP
                     let style = 'border border-line bg-white';
                     let status = 'available';
                     if (isPast) {
-                        style = 'text-gray-400';
+                        style = 'text-gray-500';
                         status = 'in the past';
                     } else if (isBooked) {
                         style = 'border border-dashed border-gray-400 bg-gray-100 text-muted line-through';
