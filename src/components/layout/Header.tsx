@@ -11,7 +11,7 @@ export default function Header() {
     const { user, logout } = useAuth();
     const navigate = useNavigate();
 
-    function handleLogout(){
+    function handleLogout() {
         closeMenu();
         startTransition(() => {
             navigate('/');
@@ -35,9 +35,9 @@ export default function Header() {
                     aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                     onClick={() => setMenuOpen(!menuOpen)}
                 >
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                        {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-                    </svg>
+                    <span className="block h-6 w-6 text-2xl leading-6" aria-hidden="true">
+                        {menuOpen ? <>&times;</> : <>&#9776;</>}
+                    </span>
                 </button>
 
                 <div id="main-menu" className={`${menuOpen ? 'block' : 'hidden'} w-full md:block md:w-auto`}>

@@ -1,7 +1,7 @@
 import { useState, type SubmitEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { Venue } from '../../types/venue';
-import { createBooking } from '../../api/booking';
+import { createBooking } from '../../api/bookings';
 import { useAuth } from '../../hooks/useAuth';
 import { countNights, getBookedDates, hasBookedNight, toDateKey } from '../../utils/dates';
 import { formatPrice } from '../../utils/formatPrice';
