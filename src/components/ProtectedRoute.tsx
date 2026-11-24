@@ -12,8 +12,8 @@ export default function ProtectedRoute({ requireManager = false }: ProtectedRout
         return <Navigate to="/login" replace />;
     }
 
-    if (requireManager && !user.venueManager){
-        return <Navigate to="/profile" replace />
+    if (requireManager && !user.venueManager) {
+        return <Navigate to="/profile" replace />;
     }
 
     return <Outlet />;
