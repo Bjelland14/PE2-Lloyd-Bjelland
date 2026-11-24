@@ -12,9 +12,6 @@ export function updateAvatar(name: string, url: string, token: string) {
         method: 'PUT',
         body: { avatar: { url, alt: `${name}'s avatar` } },
         token,
-
-
-
     });
 }
 
