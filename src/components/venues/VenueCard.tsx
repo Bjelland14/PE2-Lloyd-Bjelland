@@ -22,7 +22,7 @@ export default function VenueCard({ venue }: VenueCardProps) {
                     src={image.url}
                     alt={image.alt || venue.name}
                     onError={() => setImageFailed(true)}
-                    className="h-48 w-full object-cover"
+                    className="h-48 w-full bg-primary-tint object-cover"
                 />
             ) : (
 
