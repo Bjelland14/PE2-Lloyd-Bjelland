@@ -134,12 +134,12 @@ export default function ManageVenuesPage() {
                                 ) : (
                                     <ul className="mt-3 divide-y divide-line">
                                         {upcoming.map((booking) => (
-                                            <li key={booking.id} className="flex flex-wrap justify-between gap-2 py-2 text-sm">
+                                            <li key={booking.id} className="grid gap-1 py-2 text-sm sm:grid-cols-3 sm:gap-2">
                                                 <span className="font-semibold">{booking.customer?.name ?? 'Guest'}</span>
                                                 <span className="text-muted">
                                                     {formatDate(booking.dateFrom)} – {formatDate(booking.dateTo)}
                                                 </span>
-                                                <span className="text-muted">
+                                                <span className="text-muted sm:text-right">
                                                     {booking.guests} {booking.guests === 1 ? 'guest' : 'guests'}
                                                 </span>
                                             </li>
