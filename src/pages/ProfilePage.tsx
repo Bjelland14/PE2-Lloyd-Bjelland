@@ -71,10 +71,15 @@ export default function ProfilePage() {
                 )}
 
                 {!isLoading && !error && upcoming.length === 0 && (
-                    <p className="mt-6">
-                        You have no upcoming bookings yet.{' '}
-                        <Link to="/" className="font-semibold text-primary underline">Browse venues</Link>
-                    </p>
+                    <div className="mt-6">
+                        <p>You have no upcoming bookings yet.</p>
+                        <Link
+                            to="/"
+                            className="mt-4 inline-flex h-12 items-center rounded-xl bg-primary px-8 font-semibold text-white hover:bg-primary-dark"
+                        >
+                            Browse venues
+                        </Link>
+                    </div>
                 )}
 
                 <ul className="mt-6 space-y-4">
