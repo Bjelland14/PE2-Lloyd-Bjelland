@@ -1,14 +1,13 @@
 # Holidaze
 
-Holidaze is an accommodation booking site built with React, TypeScript and Vite, inspired by Stavanger and the west coast of Norway.Customers can browse, search and sort venues, see available dates in a calendar and book a stay. Venue managers can create, edit and delete their own venues and see upcoming bookings.The application uses the Noroff Holidaze API v2.
+Holidaze is an accommodation booking site built with React, TypeScript and Vite, inspired by Stavanger and the west coast of Norway. Customers can browse, search and sort venues, see available dates in a calendar and book a stay. Venue managers can create, edit and delete their own venues and see upcoming bookings. The application uses the Noroff Holidaze API v2.
 
 This is my Project Exam 2 at Noroff.
 
 Screenshot of Home page of holidaze here.
 
-##
-
-Live site: 
+## Live Site
+[View live site](https://holidaze-lloyd-bjelland.vercel.app/)
 
 
 ## Features
@@ -45,7 +44,7 @@ Live site:
 - TypeScript
 - Vite
 - React Router
-- Tailwind css
+- Tailwind CSS
 - Noroff Holidaze API v2
 - Vercel
 
@@ -93,8 +92,9 @@ On the Kanban board, Backlog and Ready work as "To do", and Testing is used befo
 
 ## Notes
 
-- The contact form is a front end demo. It validates the input and shows a confirmation message, but no message is sent.
-- The API key is stored in `.env.local`, which is not committed to Github.
+- The contact form is a front-end demo. It validates the input and shows a confirmation message, but no message is sent.
+- The API key is stored in `.env.local`, which is not committed to GitHub.
+- Some venues are test data from other students, and their images may load slowly.
 
 ## Resources
 * [Noroff API documentation](https://docs.noroff.dev)
