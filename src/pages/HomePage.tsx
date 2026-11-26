@@ -140,7 +140,7 @@ export default function HomePage() {
                     <p className="mt-6">No venues match your search. Try another word.</p>
                 )}
 
-                {isLoading && <p className="mt-6">Loading venues...</p>}
+                {isLoading && <p className="mt-6 min-h-screen">Loading venues...</p>}
                 {error && (
                     <div className="mt-6 rounded-xl bg-red-50 p-4 text-danger" role="alert">
                         {error}
