@@ -90,11 +90,26 @@ On the Kanban board, Backlog and Ready work as "To do", and Testing is used befo
 
 ## Validation
 
+### Lighthouse
+| Device | Performance | Accessibility | Best Practices | SEO |
+| Desktop | 99 | 100 | 100 | 100 |
+| Mobile | 96 | 100 | 100 | 100 |
+
+- Tested on the home page in an incognito window.
+- Best Practices can sometimes drop, because some venue images from Unsplash set a third-party cookie.
+
+### HTML Validator
+- The page passes the W3C validator with no errors or warnings.
+- When checking the rendered page, the only message is two `<title>` elements. This happens because React 19 adds a page title for each page, in addition to the one in `index.html`.
+
+### WAVE
+
 ## Notes
 
 - The contact form is a front-end demo. It validates the input and shows a confirmation message, but no message is sent.
 - The API key is stored in `.env.local`, which is not committed to GitHub.
 - Some venues are test data from other students, and their images may load slowly.
+
 
 ## Resources
 * [Noroff API documentation](https://docs.noroff.dev)
