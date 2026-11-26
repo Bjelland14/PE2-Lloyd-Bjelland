@@ -104,9 +104,9 @@ On the Kanban board, Backlog and Ready work as "To do", and Testing is used befo
 
 ## Credits
 Photos from Unsplash:
-* Hero image (Preikestolen): Photo by Karoline Vargdal
-* Login image (Vågen, Stavanger): Photo by Victor Malyushev
-* Register image (Lysefjorden): Photo by Victor Malyushev
+- Hero image (Preikestolen): Photo by Ivars Utināns
+- Login image (Vågen, Stavanger): Photo by Victor Malyushev
+- Register image (Lysefjorden): Photo by Victor Malyushev
 
 ## AI Usage
 See AI_LOG.md for more information.
