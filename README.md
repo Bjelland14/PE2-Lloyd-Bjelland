@@ -104,6 +104,14 @@ On the Kanban board, Backlog and Ready work as "To do", and Testing is used befo
 
 ### WAVE
 
+| Page | Errors | Contrast errors | AIM score |
+| Home | 0 | 0 | 9.8 |
+| Venue page | 0 | 0 | 10 |
+| Log in | 0 | 0 | 10 |
+
+- Tested with the WAVE browser extension, so the content loaded by React is included.
+- The remaining alerts are redundant links (the logo and "Venues" both go to the home page), and long or repeated alt text on   
+  some venue images from other students.
 ## Notes
 
 - The contact form is a front-end demo. It validates the input and shows a confirmation message, but no message is sent.
