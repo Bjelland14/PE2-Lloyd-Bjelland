@@ -4,7 +4,7 @@ Holidaze is an accommodation booking site built with React, TypeScript and Vite,
  
 This is my Project Exam 2 at Noroff.
  
-Screenshot of Home page of holidaze here.
+![Holidaze home page](docs/home.png)
  
 ## Live Site
 [View live site](https://holidaze-lloyd-bjelland.vercel.app/)
