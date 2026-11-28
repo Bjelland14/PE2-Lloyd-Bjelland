@@ -42,7 +42,7 @@ export default function VenueCard({ venue }: VenueCardProps) {
                     </span>
                 </div>
                 <p className="text-sm text-muted">
-                    {place || `Location not specified`} &middot; {venue.maxGuests} guests
+                    {place || 'Location not specified'} &middot; {venue.maxGuests} {venue.maxGuests === 1 ? 'guest' : 'guests'}
                 </p>
                 <p className="mt-auto pt-2">
                     <span className="font-semibold">{formatPrice(venue.price)}</span> <span className="text-muted">/ night</span>

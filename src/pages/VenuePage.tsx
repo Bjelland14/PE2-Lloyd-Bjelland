@@ -48,6 +48,7 @@ export default function VenuePage() {
     const place = [venue.location.city, venue.location.country].filter(Boolean).join(', ');
     const isOwner = !!user && user.name === venue.owner?.name;
     const [mainImage, ...otherImages] = venue.media;
+    const guestText = venue.maxGuests === 1 ? 'guest' : 'guests';
 
     return (
         <div className="mx-auto max-w-7xl px-6 py-8">
@@ -58,7 +59,7 @@ export default function VenuePage() {
                 <div>
                     <h1 className="text-4xl">{venue.name}</h1>
                     <p className="mt-2 text-muted">
-                    <span aria-hidden="true">&#9733;</span> {venue.rating}<span className="sr-only"> out of 5</span> &middot; {place || 'Location not specified'} &middot; Up to {venue.maxGuests} guests
+                    <span aria-hidden="true">&#9733;</span> {venue.rating}<span className="sr-only"> out of 5</span> &middot; {place || 'Location not specified'} &middot; Up to {venue.maxGuests} {guestText}
                     </p>
                 </div>
                 <div className="flex flex-col items-start gap-3 sm:items-end">
@@ -149,7 +150,7 @@ export default function VenuePage() {
 
                 <aside className="h-fit rounded-xl border border-line bg-white p-6">
                     <h2 className="text-2xl">Book your stay</h2>
-                    <p className="mt-1 text-sm text-muted">Up to {venue.maxGuests} guests &middot; {formatPrice(venue.price)} / night</p>
+                    <p className="mt-1 text-sm text-muted">Up to {venue.maxGuests} {guestText} &middot; {formatPrice(venue.price)} / night</p>
                     <div className="mt-4">
                         <AvailabilityCalendar bookings={venue.bookings ?? []} />
                     </div>

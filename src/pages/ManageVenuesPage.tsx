@@ -103,7 +103,7 @@ export default function ManageVenuesPage() {
                                             <Link to={`/venues/${venue.id}`} className="hover:underline">{venue.name}</Link>
                                         </h2>
                                         <p className="mt-1 text-sm text-muted">
-                                            {place || 'Location not specified'} &middot; {formatPrice(venue.price)} / night &middot; Up to {venue.maxGuests} guests
+                                        {place || 'Location not specified'} &middot; {formatPrice(venue.price)} / night &middot; Up to {venue.maxGuests} {venue.maxGuests === 1 ? 'guest' : 'guests'}
                                         </p>
                                     </div>
                                     <div className="flex gap-2">
