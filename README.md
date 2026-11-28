@@ -44,7 +44,13 @@ This is my Project Exam 2 at Noroff.
 - Noroff Holidaze API v2
 - Vercel
 ## Getting Started
- 
+ Clone the repository:
+
+```
+git clone https://github.com/Bjelland14/PE2-Lloyd-Bjelland.git
+cd PE2-Lloyd-Bjelland
+```
+
 Install the dependencies:
  
 ```
@@ -165,7 +171,7 @@ Photos from Unsplash:
 - Login image (Vågen, Stavanger): Photo by Victor Malyushev
 - Register image (Lysefjorden): Photo by Victor Malyushev
 ## AI Usage
-See [AI_LOG.md](AI_LOG.md) for more information
+See [AI_LOG.md](AI_LOG.md) for more information.
  
 ## Author
 Lloyd Bjelland
