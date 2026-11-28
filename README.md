@@ -73,14 +73,17 @@ npm run preview
 ```
  
 ## Planning and design
- 
-Kanban board:
-Roadmap:
-Figma style guide:
-Figma prototype ( Both desktop and Mobile):
- 
-On the Kanban board, Backlog and Ready work as "To do", and Testing is used before a task is moved to Done. Estimate is the number of days a task is expected to take.
- 
+
+- [Kanban board](https://github.com/users/Bjelland14/projects/14)
+- [Roadmap](https://github.com/users/Bjelland14/projects/14/views/4)
+- [Figma style guide](https://www.figma.com/design/s6L4LS4EU83PAMMqSX9BQN/PE2?node-id=0-1)
+- [Figma design (desktop)](https://www.figma.com/design/s6L4LS4EU83PAMMqSX9BQN/PE2?node-id=59-145)
+- [Figma design (mobile)](https://www.figma.com/design/s6L4LS4EU83PAMMqSX9BQN/PE2?node-id=1-3)
+- [Figma prototype (desktop)](https://www.figma.com/proto/s6L4LS4EU83PAMMqSX9BQN/PE2?node-id=50-247&starting-point-node-id=4%3A25&page-id=1%3A2&scaling=scale-down&content-scaling=fixed)
+- [Figma prototype (mobile)](https://www.figma.com/proto/s6L4LS4EU83PAMMqSX9BQN/PE2?node-id=4-26&starting-point-node-id=4%3A26&page-id=1%3A3&scaling=scale-down&content-scaling=fixed)
+
+On the Kanban board, Backlog and Ready work as "To do", and Testing is used before a task is moved to Done. Estimate is the number of days a task is expected to take. 
+
 ## Testing
  
 All user stories were tested manually on the live site on 27 November 2026, on desktop and mobile.
@@ -162,7 +165,7 @@ Photos from Unsplash:
 - Login image (Vågen, Stavanger): Photo by Victor Malyushev
 - Register image (Lysefjorden): Photo by Victor Malyushev
 ## AI Usage
-See AI_LOG.md for more information.
+See [AI_LOG.md](AI_LOG.md) for more information
  
 ## Author
 Lloyd Bjelland
