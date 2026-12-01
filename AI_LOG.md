@@ -17,7 +17,7 @@ Claude was used for:
 
 ## Outcome
  
-Claude helped me understand why my site failed to build on Vercel. My file was called `app.tsx`, but the import said `App.tsx`. Windows ignores upper and lower case in file names, but Vercel (Linux) does not. I fixed it myself with `git mv`.
+Claude helped me understand why my site failed to build on Vercel. My file was called `app.tsx`, but the import said `App.tsx`. Windows ignores upper and lower case in file names, but Vercel does not. I fixed it myself with `git mv`.
  
 Claude also explained the difference between Bootstrap and Tailwind CSS. I decided to switch to Tailwind to challenge myself, and rewrote the components myself.
  
