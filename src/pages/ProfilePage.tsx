@@ -88,11 +88,13 @@ export default function ProfilePage() {
                         return (
                             <li key={booking.id} className="flex overflow-hidden rounded-xl border border-line bg-white">
                                 {image && (
-                                    <img
-                                        src={image.url}
-                                        alt={image.alt || booking.venue?.name}
-                                        className="w-28 shrink-0 object-cover sm:w-40"
-                                    />
+                                    <div className="relative w-28 shrink-0 sm:w-40">
+                                        <img
+                                            src={image.url}
+                                            alt={image.alt || booking.venue?.name}
+                                            className="absolute inset-0 h-full w-full object-cover"
+                                        />
+                                    </div>
                                 )}
                                 <div className="flex flex-1 flex-col p-4">
                                     <h3 className="text-xl">{booking.venue?.name ?? 'Venue'}</h3>
