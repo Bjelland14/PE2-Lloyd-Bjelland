@@ -31,7 +31,7 @@ Claude also explained the difference between Bootstrap and Tailwind CSS. I decid
 | 12 - 18 Nov | Code examples for avatar, create, edit and delete venue, "Load more", contact form and login/register layout | Typed, adapted and tested each feature. Learned about PUT requests and form validation |
 | 19 - 28 Nov | README, image credits, test tools, a review of my files, deploying to Vercel and Lighthouse | Wrote the README myself, simplified my code, fixed the build and layout shift. Lighthouse desktop: 99 / 100 / 100 / 100 |
 | 30 Nov | Structure, a draft and language corrections for my reflection | Edited the draft and added my own thoughts |
-| 4 Dec | A booking card on my profile page that was taller than the others | Typed and tested the fix myself |
+| 4 Dec | A booking card on my profile page that was taller than the others, and feedback on my Figma style guide | Typed and tested the fix myself, and adjusted the style guide myself |
 
 ## Compliance With AI Policy
 
