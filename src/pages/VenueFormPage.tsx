@@ -86,9 +86,7 @@ export default function VenueFormPage() {
     }, [id, user?.name]);
 
     function updateImage(index: number, field: keyof Media, value: string) {
-        setImages((current) =>
-            current.map((image, i) => (i === index ? { ...image, [field]: value } : image)),
-        );
+        setImages((current) => current.map((image, i) => (i === index ? { ...image, [field]: value } : image)));
     }
 
     function addImage() {
@@ -175,8 +173,12 @@ export default function VenueFormPage() {
     if (loadError) {
         return (
             <div className="mx-auto max-w-3xl px-6 py-12">
-                <div className="rounded-xl bg-red-50 p-4 text-danger" role="alert">{loadError}</div>
-                <Link to="/manage" className="mt-6 inline-block font-semibold text-primary underline">Back to my venues</Link>
+                <div className="rounded-xl bg-red-50 p-4 text-danger" role="alert">
+                    {loadError}
+                </div>
+                <Link to="/manage" className="mt-6 inline-block font-semibold text-primary underline">
+                    Back to my venues
+                </Link>
             </div>
         );
     }
@@ -184,7 +186,9 @@ export default function VenueFormPage() {
     return (
         <div className="mx-auto max-w-3xl px-6 py-8">
             <title>{isEditing ? 'Edit venue | Holidaze' : 'Create venue | Holidaze'}</title>
-            <Link to="/manage" className="font-medium text-primary hover:underline">&larr; Back to my venues</Link>
+            <Link to="/manage" className="font-medium text-primary hover:underline">
+                &larr; Back to my venues
+            </Link>
 
             <h1 className="mt-4 text-4xl">{isEditing ? 'Edit venue' : 'Create venue'}</h1>
             <p className="mt-1 text-muted">Fields marked * are required.</p>
@@ -194,7 +198,9 @@ export default function VenueFormPage() {
                     <legend className={legendClass}>Basic info</legend>
 
                     <div>
-                        <label htmlFor="name" className="block text-sm font-semibold">Venue name *</label>
+                        <label htmlFor="name" className="block text-sm font-semibold">
+                            Venue name *
+                        </label>
                         <input
                             id="name"
                             type="text"
@@ -204,11 +210,17 @@ export default function VenueFormPage() {
                             aria-describedby={errors.name ? 'name-error' : undefined}
                             className={inputClass(errors.name)}
                         />
-                        {errors.name && <p id="name-error" className="mt-1 text-sm text-danger">{errors.name}</p>}
+                        {errors.name && (
+                            <p id="name-error" className="mt-1 text-sm text-danger">
+                                {errors.name}
+                            </p>
+                        )}
                     </div>
 
                     <div>
-                        <label htmlFor="description" className="block text-sm font-semibold">Description *</label>
+                        <label htmlFor="description" className="block text-sm font-semibold">
+                            Description *
+                        </label>
                         <textarea
                             id="description"
                             rows={5}
@@ -218,12 +230,18 @@ export default function VenueFormPage() {
                             aria-describedby={errors.description ? 'description-error' : undefined}
                             className={`mt-1 w-full rounded-xl border px-4 py-3 ${errors.description ? 'border-danger' : 'border-field'}`}
                         />
-                        {errors.description && <p id="description-error" className="mt-1 text-sm text-danger">{errors.description}</p>}
+                        {errors.description && (
+                            <p id="description-error" className="mt-1 text-sm text-danger">
+                                {errors.description}
+                            </p>
+                        )}
                     </div>
 
                     <div className="grid gap-4 sm:grid-cols-3">
                         <div>
-                            <label htmlFor="price" className="block text-sm font-semibold">Price / night (NOK) *</label>
+                            <label htmlFor="price" className="block text-sm font-semibold">
+                                Price / night (NOK) *
+                            </label>
                             <input
                                 id="price"
                                 type="number"
@@ -234,11 +252,17 @@ export default function VenueFormPage() {
                                 aria-describedby={errors.price ? 'price-error' : undefined}
                                 className={inputClass(errors.price)}
                             />
-                            {errors.price && <p id="price-error" className="mt-1 text-sm text-danger">{errors.price}</p>}
+                            {errors.price && (
+                                <p id="price-error" className="mt-1 text-sm text-danger">
+                                    {errors.price}
+                                </p>
+                            )}
                         </div>
 
                         <div>
-                            <label htmlFor="max-guests" className="block text-sm font-semibold">Max guests *</label>
+                            <label htmlFor="max-guests" className="block text-sm font-semibold">
+                                Max guests *
+                            </label>
                             <input
                                 id="max-guests"
                                 type="number"
@@ -250,11 +274,17 @@ export default function VenueFormPage() {
                                 aria-describedby={errors.maxGuests ? 'max-guests-error' : undefined}
                                 className={inputClass(errors.maxGuests)}
                             />
-                            {errors.maxGuests && <p id="max-guests-error" className="mt-1 text-sm text-danger">{errors.maxGuests}</p>}
+                            {errors.maxGuests && (
+                                <p id="max-guests-error" className="mt-1 text-sm text-danger">
+                                    {errors.maxGuests}
+                                </p>
+                            )}
                         </div>
 
                         <div>
-                            <label htmlFor="rating" className="block text-sm font-semibold">Rating (0–5)</label>
+                            <label htmlFor="rating" className="block text-sm font-semibold">
+                                Rating (0–5)
+                            </label>
                             <input
                                 id="rating"
                                 type="number"
@@ -266,7 +296,11 @@ export default function VenueFormPage() {
                                 aria-describedby={errors.rating ? 'rating-error' : undefined}
                                 className={inputClass(errors.rating)}
                             />
-                            {errors.rating && <p id="rating-error" className="mt-1 text-sm text-danger">{errors.rating}</p>}
+                            {errors.rating && (
+                                <p id="rating-error" className="mt-1 text-sm text-danger">
+                                    {errors.rating}
+                                </p>
+                            )}
                         </div>
                     </div>
                 </fieldset>
@@ -281,7 +315,9 @@ export default function VenueFormPage() {
                             )}
 
                             <div>
-                                <label htmlFor={`image-url-${index}`} className="block text-sm font-semibold">Image URL</label>
+                                <label htmlFor={`image-url-${index}`} className="block text-sm font-semibold">
+                                    Image URL
+                                </label>
                                 <input
                                     id={`image-url-${index}`}
                                     type="url"
@@ -293,7 +329,9 @@ export default function VenueFormPage() {
                             </div>
 
                             <div>
-                                <label htmlFor={`image-alt-${index}`} className="block text-sm font-semibold">Alt text</label>
+                                <label htmlFor={`image-alt-${index}`} className="block text-sm font-semibold">
+                                    Alt text
+                                </label>
                                 <input
                                     id={`image-alt-${index}`}
                                     type="text"
@@ -354,7 +392,9 @@ export default function VenueFormPage() {
                     <div className="grid gap-4 sm:grid-cols-2">
                         {locationFields.map(({ key, label }) => (
                             <div key={key}>
-                                <label htmlFor={`location-${key}`} className="block text-sm font-semibold">{label}</label>
+                                <label htmlFor={`location-${key}`} className="block text-sm font-semibold">
+                                    {label}
+                                </label>
                                 <input
                                     id={`location-${key}`}
                                     type="text"
@@ -368,7 +408,9 @@ export default function VenueFormPage() {
                 </fieldset>
 
                 {apiError && (
-                    <div className="rounded-xl bg-red-50 p-4 text-danger" role="alert">{apiError}</div>
+                    <div className="rounded-xl bg-red-50 p-4 text-danger" role="alert">
+                        {apiError}
+                    </div>
                 )}
 
                 <div className="flex flex-col gap-3 sm:flex-row-reverse">

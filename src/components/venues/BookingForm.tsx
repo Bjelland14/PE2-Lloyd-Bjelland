@@ -38,11 +38,7 @@ export default function BookingForm({ venue }: BookingFormProps) {
         );
     }
     if (user.name === venue.owner?.name) {
-        return (
-            <p className="mt-6 border-t border-line pt-6 text-muted">
-                This is your venue, so you can't book it.
-            </p>
-        );
+        return <p className="mt-6 border-t border-line pt-6 text-muted">This is your venue, so you can't book it.</p>;
     }
 
     function validate() {
@@ -62,10 +58,7 @@ export default function BookingForm({ venue }: BookingFormProps) {
 
         setIsSubmitting(true);
         try {
-            const booking = await createBooking(
-                { dateFrom, dateTo, guests, venueId: venue.id },
-                user.accessToken,
-            );
+            const booking = await createBooking({ dateFrom, dateTo, guests, venueId: venue.id }, user.accessToken);
             navigate('/booking-confirmed', { state: { booking, venue } });
         } catch (err) {
             setError((err as Error).message);
@@ -77,7 +70,9 @@ export default function BookingForm({ venue }: BookingFormProps) {
         <form onSubmit={handleSubmit} className="mt-6 space-y-4 border-t border-line pt-6">
             <div className="grid grid-cols-2 gap-3">
                 <div>
-                    <label htmlFor="date-from" className="block text-sm font-semibold">Check-in</label>
+                    <label htmlFor="date-from" className="block text-sm font-semibold">
+                        Check-in
+                    </label>
                     <input
                         id="date-from"
                         type="date"
@@ -89,8 +84,9 @@ export default function BookingForm({ venue }: BookingFormProps) {
                     />
                 </div>
                 <div>
-
-                    <label htmlFor="date-to" className="block text-sm font-semibold">Check-out</label>
+                    <label htmlFor="date-to" className="block text-sm font-semibold">
+                        Check-out
+                    </label>
                     <input
                         id="date-to"
                         type="date"
@@ -104,7 +100,9 @@ export default function BookingForm({ venue }: BookingFormProps) {
             </div>
 
             <div>
-                <label htmlFor="guests" className="block text-sm font-semibold">Guests (max {venue.maxGuests})</label>
+                <label htmlFor="guests" className="block text-sm font-semibold">
+                    Guests (max {venue.maxGuests})
+                </label>
                 <input
                     id="guests"
                     type="number"
@@ -119,13 +117,17 @@ export default function BookingForm({ venue }: BookingFormProps) {
 
             {nights > 0 && (
                 <p className="flex justify-between border-t border-line pt-3 font-semibold">
-                    <span>Total &middot; {nights} {nights === 1 ? 'night' : 'nights'}</span>
+                    <span>
+                        Total &middot; {nights} {nights === 1 ? 'night' : 'nights'}
+                    </span>
                     <span>{formatPrice(total)}</span>
                 </p>
             )}
 
             {error && (
-                <p className="rounded-xl bg-red-50 p-3 text-sm text-danger" role="alert">{error}</p>
+                <p className="rounded-xl bg-red-50 p-3 text-sm text-danger" role="alert">
+                    {error}
+                </p>
             )}
 
             <button

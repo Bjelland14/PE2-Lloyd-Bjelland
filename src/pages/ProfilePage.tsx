@@ -55,7 +55,9 @@ export default function ProfilePage() {
 
             <section aria-labelledby="bookings-heading" className="lg:col-span-2">
                 <div className="flex items-end justify-between gap-4">
-                    <h2 id="bookings-heading" className="text-3xl">Upcoming bookings</h2>
+                    <h2 id="bookings-heading" className="text-3xl">
+                        Upcoming bookings
+                    </h2>
                     {!isLoading && !error && (
                         <p className="text-muted">
                             {upcoming.length} {upcoming.length === 1 ? 'trip' : 'trips'}
@@ -86,7 +88,10 @@ export default function ProfilePage() {
                     {upcoming.map((booking) => {
                         const image = booking.venue?.media[0];
                         return (
-                            <li key={booking.id} className="flex overflow-hidden rounded-xl border border-line bg-white">
+                            <li
+                                key={booking.id}
+                                className="flex overflow-hidden rounded-xl border border-line bg-white"
+                            >
                                 {image && (
                                     <div className="relative w-28 shrink-0 sm:w-40">
                                         <img
@@ -99,7 +104,8 @@ export default function ProfilePage() {
                                 <div className="flex flex-1 flex-col p-4">
                                     <h3 className="text-xl">{booking.venue?.name ?? 'Venue'}</h3>
                                     <p className="mt-1 text-sm text-muted">
-                                        {formatDate(booking.dateFrom)} – {formatDate(booking.dateTo)} &middot; {booking.guests} {booking.guests === 1 ? 'guest' : 'guests'}
+                                        {formatDate(booking.dateFrom)} – {formatDate(booking.dateTo)} &middot;{' '}
+                                        {booking.guests} {booking.guests === 1 ? 'guest' : 'guests'}
                                     </p>
                                     {booking.venue && (
                                         <Link

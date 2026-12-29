@@ -26,16 +26,12 @@ export function updateVenue(id: string, data: VenueFormData, token: string) {
         method: 'PUT',
         body: data,
         token,
-
     });
-
 }
 
 export function deleteVenue(id: string, token: string) {
     return apiRequest<void>(`/holidaze/venues/${id}`, {
         method: 'DELETE',
         token,
-
     });
-
 }

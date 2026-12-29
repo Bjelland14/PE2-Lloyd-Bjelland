@@ -1,6 +1,6 @@
 import type { Booking } from '../types/booking';
 
-export function toDateKey(date: Date){
+export function toDateKey(date: Date) {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const day = String(date.getDate()).padStart(2, '0');
@@ -8,7 +8,7 @@ export function toDateKey(date: Date){
 }
 
 export function getBookedDates(bookings: Booking[]) {
-    const booked = new Set <string>();
+    const booked = new Set<string>();
 
     bookings.forEach((booking) => {
         const current = new Date(booking.dateFrom);
@@ -26,13 +26,13 @@ export function getBookedDates(bookings: Booking[]) {
 }
 
 export function countNights(dateFrom: string, dateTo: string) {
-    const ms= new Date(dateTo).getTime() - new Date(dateFrom).getTime();
+    const ms = new Date(dateTo).getTime() - new Date(dateFrom).getTime();
     return Math.round(ms / (1000 * 60 * 60 * 24));
 }
 
-export function hasBookedNight(dateFrom: string, dateTo: string, bookedDates: Set<string>) { 
+export function hasBookedNight(dateFrom: string, dateTo: string, bookedDates: Set<string>) {
     const current = new Date(`${dateFrom}T00:00`);
-    const end = new Date (`${dateTo}T00:00`);
+    const end = new Date(`${dateTo}T00:00`);
 
     while (current < end) {
         if (bookedDates.has(toDateKey(current))) return true;
@@ -54,6 +54,6 @@ export function formatDate(date: string) {
 export function getUpcomingBookings(bookings: Booking[]) {
     const today = toDateKey(new Date());
     return bookings
-        .filter((booking) => booking.dateTo.slice(0, 10) >=today)
+        .filter((booking) => booking.dateTo.slice(0, 10) >= today)
         .sort((a, b) => a.dateFrom.localeCompare(b.dateFrom));
 }

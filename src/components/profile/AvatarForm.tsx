@@ -9,7 +9,6 @@ export default function AvatarForm() {
     const [success, setSuccess] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-
     if (!user) return null;
 
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -29,7 +28,6 @@ export default function AvatarForm() {
             login({ ...user, avatar: profile.avatar });
             setUrl('');
             setSuccess('Your avatar has been updated.');
-
         } catch (err) {
             setError((err as Error).message);
         } finally {
@@ -41,7 +39,9 @@ export default function AvatarForm() {
         <form onSubmit={handleSubmit} noValidate className="mt-6 border-t border-line pt-6">
             <h2 className="text-xl">Update avatar</h2>
 
-            <label htmlFor="avatar-url" className="mt-3 block text-sm font-semibold">Image URL</label>
+            <label htmlFor="avatar-url" className="mt-3 block text-sm font-semibold">
+                Image URL
+            </label>
             <input
                 id="avatar-url"
                 type="url"
@@ -54,12 +54,14 @@ export default function AvatarForm() {
             />
 
             {error && (
-                <p id="avatar-error" className="mt-2 text-sm text-danger" role="alert">{error}</p>
-
+                <p id="avatar-error" className="mt-2 text-sm text-danger" role="alert">
+                    {error}
+                </p>
             )}
             {success && (
-                <p className="mt-2 text-sm text-green-800" role="status">{success}</p>
-
+                <p className="mt-2 text-sm text-green-800" role="status">
+                    {success}
+                </p>
             )}
 
             <button

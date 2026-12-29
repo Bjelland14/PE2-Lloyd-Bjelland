@@ -16,19 +16,27 @@ export default function Footer() {
                 <nav aria-label="Footer">
                     <ul className="flex flex-wrap gap-6">
                         <li>
-                            <Link to="/" className={footerLinkClass}>Venues</Link>
+                            <Link to="/" className={footerLinkClass}>
+                                Venues
+                            </Link>
                         </li>
                         {user ? (
                             <li>
-                                <Link to="/profile" className={footerLinkClass}>My profile</Link>
+                                <Link to="/profile" className={footerLinkClass}>
+                                    My profile
+                                </Link>
                             </li>
                         ) : (
                             <li>
-                                <Link to="/register" className={footerLinkClass}>Become a venue manager</Link>
+                                <Link to="/register" className={footerLinkClass}>
+                                    Become a venue manager
+                                </Link>
                             </li>
                         )}
                         <li>
-                            <Link to="/contact" className={footerLinkClass}>Contact</Link>
+                            <Link to="/contact" className={footerLinkClass}>
+                                Contact
+                            </Link>
                         </li>
                     </ul>
                 </nav>
@@ -38,21 +46,3 @@ export default function Footer() {
         </footer>
     );
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -1,19 +1,19 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
     --color-primary: #134074;
-    --color-primary-dark: #0B2A4F;
-    --color-primary-tint: #E4ECF5;
-    --color-accent: #E8A317;
-    --color-whitewash: #F5F7F8;
-    --color-ink: #1B2430;
-    --color-muted: #4B5563;
-    --color-line: #DCE2E8;
-    --color-field: #8A96A3;
-    --color-danger: #B91C1C;
+    --color-primary-dark: #0b2a4f;
+    --color-primary-tint: #e4ecf5;
+    --color-accent: #e8a317;
+    --color-whitewash: #f5f7f8;
+    --color-ink: #1b2430;
+    --color-muted: #4b5563;
+    --color-line: #dce2e8;
+    --color-field: #8a96a3;
+    --color-danger: #b91c1c;
 
-    --font-sans: "Inter", system-ui, sans-serif;
-    --font-serif: "DM Serif Display", Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-serif: 'DM Serif Display', Georgia, serif;
 }
 
 @layer base {
@@ -21,7 +21,9 @@
         @apply bg-whitewash text-ink font-sans;
     }
 
-    h1, h2,h3 {
+    h1,
+    h2,
+    h3 {
         @apply font-serif;
     }
 }

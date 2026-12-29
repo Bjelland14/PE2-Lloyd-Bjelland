@@ -34,7 +34,8 @@ export default function BookingConfirmedPage() {
 
                 <h1 className="mt-4 text-3xl">Booking confirmed</h1>
                 <p className="mt-2 text-muted">
-                    Your stay is booked. Now relax and look forward to your trip. You can find your upcoming booking in your profile.
+                    Your stay is booked. Now relax and look forward to your trip. You can find your upcoming booking in
+                    your profile.
                 </p>
 
                 <div className="mt-6 flex overflow-hidden rounded-xl border border-line text-left">
@@ -48,7 +49,8 @@ export default function BookingConfirmedPage() {
                     <div className="p-4">
                         <h2 className="text-xl">{venue.name}</h2>
                         <p className="mt-1 text-sm text-muted">
-                            {formatDate(booking.dateFrom)} – {formatDate(booking.dateTo)} &middot; {nights} {nights === 1 ? 'night' : 'nights'}
+                            {formatDate(booking.dateFrom)} – {formatDate(booking.dateTo)} &middot; {nights}{' '}
+                            {nights === 1 ? 'night' : 'nights'}
                         </p>
                         <p className="text-sm text-muted">
                             {booking.guests} {booking.guests === 1 ? 'guest' : 'guests'}

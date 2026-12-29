@@ -1,4 +1,4 @@
-import { useState } from'react';
+import { useState } from 'react';
 import type { SubmitEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { loginUser } from '../api/auth';
@@ -9,10 +9,10 @@ const inputClass = 'mt-1 block w-full rounded-xl border border-field px-4 py-3';
 export default function LoginPage() {
     const navigate = useNavigate();
     const location = useLocation();
-    const { login } = useAuth ();
+    const { login } = useAuth();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [error, setError] = useState ('');
+    const [error, setError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const justRegistered = location.state?.registered === true;
@@ -21,41 +21,41 @@ export default function LoginPage() {
         event.preventDefault();
         setError('');
 
-        if (!email || !password ) {
+        if (!email || !password) {
             setError('Please fill in both email and password.');
             return;
         }
-   
+
         setIsSubmitting(true);
         try {
             const user = await loginUser({ email, password });
             login(user);
             navigate(location.state?.from ?? '/profile');
         } catch (err) {
-            setError((err as Error).message); 
-       }  finally { 
-             setIsSubmitting(false);                   
+            setError((err as Error).message);
+        } finally {
+            setIsSubmitting(false);
         }
     }
 
     return (
         <div className="mx-auto max-w-6xl px-6 py-8 md:py-12">
             <title>Log in | Holidaze</title>
-            <Link to="/" className="font-medium text-primary hover:underline">&larr; Back to venues</Link>
-             <div className="mt-6 grid items-center gap-10 md:grid-cols-2">
+            <Link to="/" className="font-medium text-primary hover:underline">
+                &larr; Back to venues
+            </Link>
+            <div className="mt-6 grid items-center gap-10 md:grid-cols-2">
                 <div className="relative hidden h-150 overflow-hidden rounded-2xl bg-primary-dark md:block">
-                    <img
-                        src="/login.webp"
-                        alt=""
-                        className="absolute inset-0 h-full w-full object-cover"
-                    />
+                    <img src="/login.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
                     <div
                         className="absolute inset-0 bg-linear-to-t from-primary-dark/90 via-primary-dark/40 to-primary-dark/60"
                         aria-hidden="true"
                     />
                     <div className="absolute bottom-0 p-8">
                         <p className="font-serif text-3xl text-white">Welcome back</p>
-                        <p className="mt-2 text-white/90">Log in to book venues, see your trips and manage your venues.</p>
+                        <p className="mt-2 text-white/90">
+                            Log in to book venues, see your trips and manage your venues.
+                        </p>
                     </div>
                 </div>
 
@@ -68,9 +68,15 @@ export default function LoginPage() {
                         </div>
                     )}
 
-                    <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-6 rounded-xl border border-line bg-white p-6">
+                    <form
+                        onSubmit={handleSubmit}
+                        noValidate
+                        className="mt-6 space-y-6 rounded-xl border border-line bg-white p-6"
+                    >
                         <div>
-                            <label htmlFor="email" className="font-semibold">Email</label>
+                            <label htmlFor="email" className="font-semibold">
+                                Email
+                            </label>
                             <input
                                 id="email"
                                 type="email"
@@ -82,7 +88,9 @@ export default function LoginPage() {
                         </div>
 
                         <div>
-                            <label htmlFor="password" className="font-semibold">Password</label>
+                            <label htmlFor="password" className="font-semibold">
+                                Password
+                            </label>
                             <input
                                 id="password"
                                 type="password"
@@ -94,7 +102,9 @@ export default function LoginPage() {
                         </div>
 
                         {error && (
-                            <div className="rounded-xl bg-red-50 p-4 text-danger" role="alert">{error}</div>
+                            <div className="rounded-xl bg-red-50 p-4 text-danger" role="alert">
+                                {error}
+                            </div>
                         )}
 
                         <button

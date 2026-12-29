@@ -21,7 +21,6 @@ export default function VenuePage() {
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
 
-
     useEffect(() => {
         if (!id) return;
         getVenueById(id)
@@ -36,12 +35,14 @@ export default function VenuePage() {
 
     if (error || !venue) {
         return (
-                <div className="mx-auto max-w-7xl px-6 py-12">
+            <div className="mx-auto max-w-7xl px-6 py-12">
                 <title>Venue not found | Holidaze</title>
                 <div className="rounded-xl bg-red-50 p-4 text-danger" role="alert">
                     {error || 'Venue not found.'}
                 </div>
-                <Link to="/" className="mt-6 inline-block font-semibold text-primary underline">Back to venues</Link>
+                <Link to="/" className="mt-6 inline-block font-semibold text-primary underline">
+                    Back to venues
+                </Link>
             </div>
         );
     }
@@ -54,18 +55,23 @@ export default function VenuePage() {
     return (
         <div className="mx-auto max-w-7xl px-6 py-8">
             <title>{`${venue.name} | Holidaze`}</title>
-            <Link to="/" className="font-medium text-primary hover:underline">&larr; Back to venues</Link>
+            <Link to="/" className="font-medium text-primary hover:underline">
+                &larr; Back to venues
+            </Link>
 
             <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
                 <div>
                     <h1 className="text-4xl">{venue.name}</h1>
                     <p className="mt-2 text-muted">
-                    <span aria-hidden="true">&#9733;</span> {venue.rating}<span className="sr-only"> out of 5</span> &middot; {place || 'Location not specified'} &middot; Up to {venue.maxGuests} {guestText}
+                        <span aria-hidden="true">&#9733;</span> {venue.rating}
+                        <span className="sr-only"> out of 5</span> &middot; {place || 'Location not specified'} &middot;
+                        Up to {venue.maxGuests} {guestText}
                     </p>
                 </div>
                 <div className="flex flex-col items-start gap-3 sm:items-end">
                     <p className="text-xl">
-                        <span className="font-semibold">{formatPrice(venue.price)}</span> <span className="text-base text-muted">/ night</span>
+                        <span className="font-semibold">{formatPrice(venue.price)}</span>{' '}
+                        <span className="text-base text-muted">/ night</span>
                     </p>
                     {isOwner && (
                         <Link
@@ -79,7 +85,13 @@ export default function VenuePage() {
             </div>
 
             {mainImage ? (
-                <div className={otherImages.length > 0 ? 'mt-6 grid gap-3 md:h-112 md:grid-cols-3 md:grid-rows-1' : 'mt-6 md:h-112'}>
+                <div
+                    className={
+                        otherImages.length > 0
+                            ? 'mt-6 grid gap-3 md:h-112 md:grid-cols-3 md:grid-rows-1'
+                            : 'mt-6 md:h-112'
+                    }
+                >
                     <img
                         src={mainImage.url}
                         alt={mainImage.alt || venue.name}
@@ -134,9 +146,16 @@ export default function VenuePage() {
                             <h2 className="text-2xl">Hosted by</h2>
                             <div className="mt-3 flex items-center gap-4 rounded-xl border border-line bg-white p-4">
                                 {venue.owner.avatar?.url ? (
-                                    <img src={venue.owner.avatar.url} alt="" className="h-14 w-14 rounded-full object-cover" />
+                                    <img
+                                        src={venue.owner.avatar.url}
+                                        alt=""
+                                        className="h-14 w-14 rounded-full object-cover"
+                                    />
                                 ) : (
-                                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary-tint font-semibold text-primary" aria-hidden="true">
+                                    <span
+                                        className="flex h-14 w-14 items-center justify-center rounded-full bg-primary-tint font-semibold text-primary"
+                                        aria-hidden="true"
+                                    >
                                         {venue.owner.name.charAt(0).toUpperCase()}
                                     </span>
                                 )}
@@ -151,7 +170,9 @@ export default function VenuePage() {
 
                 <aside className="h-fit rounded-xl border border-line bg-white p-6">
                     <h2 className="text-2xl">Book your stay</h2>
-                    <p className="mt-1 text-sm text-muted">Up to {venue.maxGuests} {guestText} &middot; {formatPrice(venue.price)} / night</p>
+                    <p className="mt-1 text-sm text-muted">
+                        Up to {venue.maxGuests} {guestText} &middot; {formatPrice(venue.price)} / night
+                    </p>
                     <div className="mt-4">
                         <AvailabilityCalendar bookings={venue.bookings ?? []} />
                     </div>

@@ -22,20 +22,18 @@ export default function App() {
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/contact" element={<ContactPage />} />
 
-
                 <Route element={<ProtectedRoute />}>
                     <Route path="/profile" element={<ProfilePage />} />
-                    <Route path="/booking-confirmed" element={<BookingConfirmedPage />} />   
+                    <Route path="/booking-confirmed" element={<BookingConfirmedPage />} />
                 </Route>
-            
-                <Route element ={<ProtectedRoute requireManager /> }>
-                    <Route path="/manage" element={<ManageVenuesPage /> } />
-                    <Route path="/manage/new" element ={<VenueFormPage /> } />
+
+                <Route element={<ProtectedRoute requireManager />}>
+                    <Route path="/manage" element={<ManageVenuesPage />} />
+                    <Route path="/manage/new" element={<VenueFormPage />} />
                     <Route path="/manage/:id/edit" element={<VenueFormPage />} />
                 </Route>
 
-                <Route path="*" element={<NotFoundPage /> } />
-            
+                <Route path="*" element={<NotFoundPage />} />
             </Route>
         </Routes>
     );

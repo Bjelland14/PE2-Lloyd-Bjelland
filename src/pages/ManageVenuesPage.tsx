@@ -43,10 +43,7 @@ export default function ManageVenuesPage() {
         }
     }
 
-    const totalUpcoming = venues.reduce(
-        (sum, venue) => sum + getUpcomingBookings(venue.bookings ?? []).length,
-        0,
-    );
+    const totalUpcoming = venues.reduce((sum, venue) => sum + getUpcomingBookings(venue.bookings ?? []).length, 0);
 
     return (
         <div className="mx-auto max-w-5xl px-6 py-8">
@@ -56,7 +53,8 @@ export default function ManageVenuesPage() {
                     <h1 className="text-4xl">My venues</h1>
                     {!isLoading && !error && (
                         <p className="mt-1 text-muted">
-                            {venues.length} {venues.length === 1 ? 'venue' : 'venues'} &middot; {totalUpcoming} upcoming {totalUpcoming === 1 ? 'booking' : 'bookings'}
+                            {venues.length} {venues.length === 1 ? 'venue' : 'venues'} &middot; {totalUpcoming} upcoming{' '}
+                            {totalUpcoming === 1 ? 'booking' : 'bookings'}
                         </p>
                     )}
                 </div>
@@ -80,9 +78,7 @@ export default function ManageVenuesPage() {
                 </div>
             )}
 
-            {!isLoading && !error && venues.length === 0 && (
-                <p className="mt-6">You have not added any venues yet.</p>
-            )}
+            {!isLoading && !error && venues.length === 0 && <p className="mt-6">You have not added any venues yet.</p>}
 
             <ul className="mt-8 space-y-6">
                 {venues.map((venue) => {
@@ -108,10 +104,14 @@ export default function ManageVenuesPage() {
                                 <div className="flex flex-1 flex-col gap-4 p-5 sm:flex-row sm:items-start sm:justify-between">
                                     <div>
                                         <h2 className="text-2xl">
-                                            <Link to={`/venues/${venue.id}`} className="hover:underline">{venue.name}</Link>
+                                            <Link to={`/venues/${venue.id}`} className="hover:underline">
+                                                {venue.name}
+                                            </Link>
                                         </h2>
                                         <p className="mt-1 text-sm text-muted">
-                                            {place || 'Location not specified'} &middot; {formatPrice(venue.price)} / night &middot; Up to {venue.maxGuests} {venue.maxGuests === 1 ? 'guest' : 'guests'}
+                                            {place || 'Location not specified'} &middot; {formatPrice(venue.price)} /
+                                            night &middot; Up to {venue.maxGuests}{' '}
+                                            {venue.maxGuests === 1 ? 'guest' : 'guests'}
                                         </p>
                                     </div>
                                     <div className="flex gap-2">
@@ -166,8 +166,13 @@ export default function ManageVenuesPage() {
                                 ) : (
                                     <ul className="mt-3 divide-y divide-line">
                                         {upcoming.map((booking) => (
-                                            <li key={booking.id} className="grid gap-1 py-2 text-sm sm:grid-cols-3 sm:gap-2">
-                                                <span className="font-semibold">{booking.customer?.name ?? 'Guest'}</span>
+                                            <li
+                                                key={booking.id}
+                                                className="grid gap-1 py-2 text-sm sm:grid-cols-3 sm:gap-2"
+                                            >
+                                                <span className="font-semibold">
+                                                    {booking.customer?.name ?? 'Guest'}
+                                                </span>
                                                 <span className="text-muted">
                                                     {formatDate(booking.dateFrom)} – {formatDate(booking.dateTo)}
                                                 </span>

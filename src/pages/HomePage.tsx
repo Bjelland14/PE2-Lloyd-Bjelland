@@ -80,7 +80,9 @@ export default function HomePage() {
                         className="flex flex-col gap-3 rounded-xl bg-white p-4 sm:flex-row sm:items-end"
                     >
                         <div className="flex-1">
-                            <label htmlFor="search" className="block text-sm font-semibold">Search venues</label>
+                            <label htmlFor="search" className="block text-sm font-semibold">
+                                Search venues
+                            </label>
                             <input
                                 id="search"
                                 type="search"
@@ -90,7 +92,10 @@ export default function HomePage() {
                                 className="mt-1 h-12 w-full rounded-xl border border-field px-4"
                             />
                         </div>
-                        <button type="submit" className="h-12 rounded-xl bg-primary px-8 font-semibold text-white hover:bg-primary-dark">
+                        <button
+                            type="submit"
+                            className="h-12 rounded-xl bg-primary px-8 font-semibold text-white hover:bg-primary-dark"
+                        >
                             Search
                         </button>
                     </form>
@@ -109,7 +114,9 @@ export default function HomePage() {
                     </div>
 
                     <div className="flex items-center gap-2">
-                        <label htmlFor="sort" className="text-sm font-semibold">Sort by</label>
+                        <label htmlFor="sort" className="text-sm font-semibold">
+                            Sort by
+                        </label>
                         <select
                             id="sort"
                             value={sortBy}
@@ -149,7 +156,9 @@ export default function HomePage() {
 
                 <ul className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {visibleVenues.map((venue) => (
-                        <li key={venue.id}><VenueCard venue={venue} /></li>
+                        <li key={venue.id}>
+                            <VenueCard venue={venue} />
+                        </li>
                     ))}
                 </ul>
                 {visibleCount < sortedVenues.length && (

@@ -25,7 +25,6 @@ function validate(name: string, email: string, password: string): FormErrors {
     }
 
     return errors;
-
 }
 
 const inputClass = 'mt-1 block w-full rounded-xl border px-4 py-3';
@@ -39,7 +38,6 @@ export default function RegisterPage() {
     const [errors, setErrors] = useState<FormErrors>({});
     const [apiError, setApiError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
-
 
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -57,14 +55,14 @@ export default function RegisterPage() {
             setApiError((err as Error).message);
         } finally {
             setIsSubmitting(false);
-
         }
-
     }
     return (
         <div className="mx-auto max-w-6xl px-6 py-8 md:py-12">
             <title>Create an account | Holidaze</title>
-            <Link to="/" className="font-medium text-primary hover:underline">&larr; Back to venues</Link>
+            <Link to="/" className="font-medium text-primary hover:underline">
+                &larr; Back to venues
+            </Link>
 
             <div className="mt-6 grid items-center gap-10 md:grid-cols-2">
                 <div className="relative hidden h-150 overflow-hidden rounded-2xl bg-primary-dark md:block">
@@ -79,7 +77,9 @@ export default function RegisterPage() {
                     />
                     <div className="absolute bottom-0 p-8">
                         <p className="font-serif text-3xl text-white">Start your getaway</p>
-                        <p className="mt-2 text-white/90">Create an account to book unique stays or rent out your own venue.</p>
+                        <p className="mt-2 text-white/90">
+                            Create an account to book unique stays or rent out your own venue.
+                        </p>
                     </div>
                 </div>
 
@@ -87,20 +87,40 @@ export default function RegisterPage() {
                     <h1 className="text-4xl">Create an account</h1>
                     <p className="mt-2 text-muted">You need a stud.noroff.no email to register.</p>
 
-                    <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-6 rounded-xl border border-line bg-white p-6">
+                    <form
+                        onSubmit={handleSubmit}
+                        noValidate
+                        className="mt-8 space-y-6 rounded-xl border border-line bg-white p-6"
+                    >
                         <fieldset>
                             <legend className="font-semibold">I want to</legend>
                             <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                                <label className={`flex cursor-pointer gap-3 rounded-xl border-2 p-4 ${!venueManager ? 'border-primary bg-primary-tint' : 'border-line'}`}>
-                                    <input type="radio" name="role" checked={!venueManager} onChange={() => setVenueManager(false)} className="mt-1 accent-primary" />
+                                <label
+                                    className={`flex cursor-pointer gap-3 rounded-xl border-2 p-4 ${!venueManager ? 'border-primary bg-primary-tint' : 'border-line'}`}
+                                >
+                                    <input
+                                        type="radio"
+                                        name="role"
+                                        checked={!venueManager}
+                                        onChange={() => setVenueManager(false)}
+                                        className="mt-1 accent-primary"
+                                    />
                                     <span>
                                         <span className="block font-semibold">Book venues</span>
                                         <span className="text-sm text-muted">Customer</span>
                                     </span>
                                 </label>
 
-                                <label className={`flex cursor-pointer gap-3 rounded-xl border-2 p-4 ${venueManager ? 'border-primary bg-primary-tint' : 'border-line'}`}>
-                                    <input type="radio" name="role" checked={venueManager} onChange={() => setVenueManager(true)} className="mt-1 accent-primary" />
+                                <label
+                                    className={`flex cursor-pointer gap-3 rounded-xl border-2 p-4 ${venueManager ? 'border-primary bg-primary-tint' : 'border-line'}`}
+                                >
+                                    <input
+                                        type="radio"
+                                        name="role"
+                                        checked={venueManager}
+                                        onChange={() => setVenueManager(true)}
+                                        className="mt-1 accent-primary"
+                                    />
                                     <span>
                                         <span className="block font-semibold">Rent out venues</span>
                                         <span className="text-sm text-muted">Venue manager</span>
@@ -110,7 +130,9 @@ export default function RegisterPage() {
                         </fieldset>
 
                         <div>
-                            <label htmlFor="name" className="font-semibold">Username</label>
+                            <label htmlFor="name" className="font-semibold">
+                                Username
+                            </label>
                             <input
                                 id="name"
                                 autoComplete="username"
@@ -120,11 +142,17 @@ export default function RegisterPage() {
                                 aria-describedby={errors.name ? `name-error` : undefined}
                                 className={`${inputClass} ${errors.name ? 'border-danger' : 'border-field'}`}
                             />
-                            {errors.name && <p id="name-error" className="mt-1 text-sm text-danger">{errors.name}</p>}
+                            {errors.name && (
+                                <p id="name-error" className="mt-1 text-sm text-danger">
+                                    {errors.name}
+                                </p>
+                            )}
                         </div>
 
                         <div>
-                            <label htmlFor="email" className="font-semibold">Email</label>
+                            <label htmlFor="email" className="font-semibold">
+                                Email
+                            </label>
                             <input
                                 id="email"
                                 autoComplete="email"
@@ -135,11 +163,17 @@ export default function RegisterPage() {
                                 aria-describedby={errors.email ? 'email-error' : undefined}
                                 className={`${inputClass} ${errors.email ? 'border-danger' : 'border-field'}`}
                             />
-                            {errors.email && <p id="email-error" className="mt-1 text-sm text-danger">{errors.email}</p>}
+                            {errors.email && (
+                                <p id="email-error" className="mt-1 text-sm text-danger">
+                                    {errors.email}
+                                </p>
+                            )}
                         </div>
 
                         <div>
-                            <label htmlFor="password" className="font-semibold">Password</label>
+                            <label htmlFor="password" className="font-semibold">
+                                Password
+                            </label>
                             <input
                                 id="password"
                                 autoComplete="new-password"
@@ -150,12 +184,18 @@ export default function RegisterPage() {
                                 aria-describedby={errors.password ? `password-error` : undefined}
                                 className={`${inputClass} ${errors.password ? 'border-danger' : 'border-field'}`}
                             />
-                            {errors.password && <p id="password-error" className="mt-1 text-sm text-danger">{errors.password}</p>}
+                            {errors.password && (
+                                <p id="password-error" className="mt-1 text-sm text-danger">
+                                    {errors.password}
+                                </p>
+                            )}
                         </div>
 
                         {apiError && (
-                            <div className="rounded-xl bg-red-50 p-4 text-danger" role="alert"> {apiError}</div>
-
+                            <div className="rounded-xl bg-red-50 p-4 text-danger" role="alert">
+                                {' '}
+                                {apiError}
+                            </div>
                         )}
 
                         <button

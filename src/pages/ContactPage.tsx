@@ -6,8 +6,7 @@ interface ContactErrors {
     message?: string;
 }
 
-export default function ContactPage(){
-
+export default function ContactPage() {
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [message, setMessage] = useState('');
@@ -37,8 +36,8 @@ export default function ContactPage(){
         setEmail('');
         setMessage('');
     }
-   
-        return (
+
+    return (
         <div className="mx-auto max-w-xl px-6 py-12">
             <title>Contact | Holidaze</title>
             <h1 className="text-4xl">Contact us</h1>
@@ -52,7 +51,9 @@ export default function ContactPage(){
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
                 <div>
-                    <label htmlFor="name" className="block text-sm font-semibold">Name</label>
+                    <label htmlFor="name" className="block text-sm font-semibold">
+                        Name
+                    </label>
                     <input
                         id="name"
                         autoComplete="name"
@@ -63,11 +64,17 @@ export default function ContactPage(){
                         aria-describedby={errors.name ? 'name-error' : undefined}
                         className="mt-1 h-12 w-full rounded-xl border border-field bg-white px-4"
                     />
-                    {errors.name && <p id="name-error" className="mt-1 text-sm text-danger">{errors.name}</p>}
+                    {errors.name && (
+                        <p id="name-error" className="mt-1 text-sm text-danger">
+                            {errors.name}
+                        </p>
+                    )}
                 </div>
 
                 <div>
-                    <label htmlFor="email" className="block text-sm font-semibold">Email</label>
+                    <label htmlFor="email" className="block text-sm font-semibold">
+                        Email
+                    </label>
                     <input
                         id="email"
                         autoComplete="email"
@@ -78,11 +85,17 @@ export default function ContactPage(){
                         aria-describedby={errors.email ? 'email-error' : undefined}
                         className="mt-1 h-12 w-full rounded-xl border border-field bg-white px-4"
                     />
-                    {errors.email && <p id="email-error" className="mt-1 text-sm text-danger">{errors.email}</p>}
+                    {errors.email && (
+                        <p id="email-error" className="mt-1 text-sm text-danger">
+                            {errors.email}
+                        </p>
+                    )}
                 </div>
 
                 <div>
-                    <label htmlFor="message" className="block text-sm font-semibold">Message</label>
+                    <label htmlFor="message" className="block text-sm font-semibold">
+                        Message
+                    </label>
                     <textarea
                         id="message"
                         rows={5}
@@ -92,7 +105,11 @@ export default function ContactPage(){
                         aria-describedby={errors.message ? 'message-error' : undefined}
                         className="mt-1 w-full rounded-xl border border-field bg-white px-4 py-3"
                     />
-                    {errors.message && <p id="message-error" className="mt-1 text-sm text-danger">{errors.message}</p>}
+                    {errors.message && (
+                        <p id="message-error" className="mt-1 text-sm text-danger">
+                            {errors.message}
+                        </p>
+                    )}
                 </div>
 
                 <button

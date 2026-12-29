@@ -39,7 +39,9 @@ export default function AvailabilityCalendar({ bookings }: AvailabilityCalendarP
                 >
                     &lsaquo;
                 </button>
-                <p className="font-semibold" aria-live="polite">{monthLabel}</p>
+                <p className="font-semibold" aria-live="polite">
+                    {monthLabel}
+                </p>
                 <button
                     type="button"
                     onClick={() => changeMonth(1)}
@@ -52,7 +54,9 @@ export default function AvailabilityCalendar({ bookings }: AvailabilityCalendarP
 
             <div className="mt-3 grid grid-cols-7 gap-1 text-center text-sm">
                 {weekdays.map((day) => (
-                    <span key={day} className="py-1 font-semibold text-muted" aria-hidden="true">{day}</span>
+                    <span key={day} className="py-1 font-semibold text-muted" aria-hidden="true">
+                        {day}
+                    </span>
                 ))}
 
                 {Array.from({ length: emptyCells }, (_, i) => (
@@ -74,12 +78,16 @@ export default function AvailabilityCalendar({ bookings }: AvailabilityCalendarP
                         status = 'booked';
                     }
                     return (
-                        <div key={date.getDate()} className={`flex h-10 items-center justify-center rounded-lg ${style}`}>
+                        <div
+                            key={date.getDate()}
+                            className={`flex h-10 items-center justify-center rounded-lg ${style}`}
+                        >
                             <span aria-hidden="true">{date.getDate()}</span>
-                            <span className="sr-only">{label}, {status} </span>
+                            <span className="sr-only">
+                                {label}, {status}{' '}
+                            </span>
                         </div>
                     );
-
                 })}
             </div>
 
@@ -88,7 +96,11 @@ export default function AvailabilityCalendar({ bookings }: AvailabilityCalendarP
                     <span className="h-4 w-4 rounded border border-line bg-white" aria-hidden="true" /> Available
                 </span>
                 <span className="flex items-center gap-2">
-                    <span className="h-4 w-4 rounded border border-dashed border-gray-400 bg-gray-100" aria-hidden="true" /> Booked
+                    <span
+                        className="h-4 w-4 rounded border border-dashed border-gray-400 bg-gray-100"
+                        aria-hidden="true"
+                    />{' '}
+                    Booked
                 </span>
             </div>
         </div>
