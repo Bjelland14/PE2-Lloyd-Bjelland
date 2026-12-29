@@ -27,8 +27,6 @@ const locationFields = [
     { key: 'country', label: 'Country' },
 ] as const;
 
-
-
 const fieldsetClass = 'space-y-4 rounded-2xl border border-line bg-white p-6 [&>legend+*]:clear-both';
 const legendClass = 'float-left w-full font-serif text-2xl';
 
@@ -159,7 +157,8 @@ export default function VenueFormPage() {
             } else {
                 await createVenue(data, user.accessToken);
             }
-            navigate('/manage');
+            const message = id ? `"${data.name}" was updated.` : `"${data.name}" was created.`;
+            navigate('/manage', { state: { message } });
         } catch (err) {
             setApiError((err as Error).message);
             setIsSubmitting(false);

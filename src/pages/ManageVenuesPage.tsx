@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { getProfileVenues } from '../api/profiles';
 import type { Venue } from '../types/venue';
@@ -9,11 +9,12 @@ import { formatPrice } from '../utils/formatPrice';
 
 export default function ManageVenuesPage() {
     const { user } = useAuth();
+    const location = useLocation();
     const [venues, setVenues] = useState<Venue[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
     const [deletingId, setDeletingId] = useState<string | null>(null);
-    const [success, setSuccess] = useState('');
+    const [success, setSuccess] = useState(location.state?.message ?? '');
 
     useEffect(() => {
         if (!user) return;
@@ -23,7 +24,6 @@ export default function ManageVenuesPage() {
             .finally(() => setIsLoading(false));
     }, [user]);
 
-
     async function handleDelete(venue: Venue) {
         if (!user) return;
         const confirmed = window.confirm(`Are you sure you want to delete "${venue.name}"? This cannot be undone.`);
@@ -32,7 +32,6 @@ export default function ManageVenuesPage() {
         setDeletingId(venue.id);
         setError('');
         setSuccess('');
-        
         try {
             await deleteVenue(venue.id, user.accessToken);
             setVenues((current) => current.filter((v) => v.id !== venue.id));
@@ -70,8 +69,7 @@ export default function ManageVenuesPage() {
             </div>
 
             {isLoading && <p className="mt-6">Loading venues...</p>}
-          
-                      {error && (
+            {error && (
                 <div className="mt-6 rounded-xl bg-red-50 p-4 text-danger" role="alert">
                     {error}
                 </div>
@@ -113,7 +111,7 @@ export default function ManageVenuesPage() {
                                             <Link to={`/venues/${venue.id}`} className="hover:underline">{venue.name}</Link>
                                         </h2>
                                         <p className="mt-1 text-sm text-muted">
-                                        {place || 'Location not specified'} &middot; {formatPrice(venue.price)} / night &middot; Up to {venue.maxGuests} {venue.maxGuests === 1 ? 'guest' : 'guests'}
+                                            {place || 'Location not specified'} &middot; {formatPrice(venue.price)} / night &middot; Up to {venue.maxGuests} {venue.maxGuests === 1 ? 'guest' : 'guests'}
                                         </p>
                                     </div>
                                     <div className="flex gap-2">
