@@ -14,6 +14,7 @@ export default function ManageVenuesPage() {
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
     const [deletingId, setDeletingId] = useState<string | null>(null);
+    const [confirmId, setConfirmId] = useState<string | null>(null);
     const [success, setSuccess] = useState(location.state?.message ?? '');
 
     useEffect(() => {
@@ -26,8 +27,6 @@ export default function ManageVenuesPage() {
 
     async function handleDelete(venue: Venue) {
         if (!user) return;
-        const confirmed = window.confirm(`Are you sure you want to delete "${venue.name}"? This cannot be undone.`);
-        if (!confirmed) return;
 
         setDeletingId(venue.id);
         setError('');
@@ -40,6 +39,7 @@ export default function ManageVenuesPage() {
             setError((err as Error).message);
         } finally {
             setDeletingId(null);
+            setConfirmId(null);
         }
     }
 
@@ -124,16 +124,40 @@ export default function ManageVenuesPage() {
                                         </Link>
                                         <button
                                             type="button"
-                                            onClick={() => handleDelete(venue)}
-                                            disabled={deletingId === venue.id}
+                                            onClick={() => setConfirmId(venue.id)}
                                             aria-label={`Delete ${venue.name}`}
-                                            className="flex h-10 items-center justify-center rounded-xl border-2 border-danger px-5 font-semibold text-danger hover:bg-red-50 disabled:opacity-60"
+                                            className="flex h-10 items-center justify-center rounded-xl border-2 border-danger px-5 font-semibold text-danger hover:bg-red-50"
                                         >
-                                            {deletingId === venue.id ? 'Deleting...' : 'Delete'}
+                                            Delete
                                         </button>
                                     </div>
                                 </div>
                             </div>
+
+                            {confirmId === venue.id && (
+                                <div className="border-t border-line bg-red-50 p-5">
+                                    <p className="font-semibold text-danger">
+                                        Delete "{venue.name}"? This cannot be undone.
+                                    </p>
+                                    <div className="mt-3 flex gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={() => handleDelete(venue)}
+                                            disabled={deletingId === venue.id}
+                                            className="h-10 rounded-xl bg-danger px-5 font-semibold text-white disabled:opacity-60"
+                                        >
+                                            {deletingId === venue.id ? 'Deleting...' : 'Yes, delete'}
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setConfirmId(null)}
+                                            className="h-10 rounded-xl border-2 border-primary bg-white px-5 font-semibold text-primary hover:bg-primary-tint"
+                                        >
+                                            Cancel
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
 
                             <div className="border-t border-line p-5">
                                 <h3 className="text-lg">Upcoming bookings</h3>
