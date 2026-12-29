@@ -13,6 +13,7 @@ export default function ManageVenuesPage() {
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
     const [deletingId, setDeletingId] = useState<string | null>(null);
+    const [success, setSuccess] = useState('');
 
     useEffect(() => {
         if (!user) return;
@@ -30,9 +31,12 @@ export default function ManageVenuesPage() {
 
         setDeletingId(venue.id);
         setError('');
+        setSuccess('');
+        
         try {
             await deleteVenue(venue.id, user.accessToken);
             setVenues((current) => current.filter((v) => v.id !== venue.id));
+            setSuccess(`"${venue.name}" was deleted.`);
         } catch (err) {
             setError((err as Error).message);
         } finally {
@@ -66,9 +70,15 @@ export default function ManageVenuesPage() {
             </div>
 
             {isLoading && <p className="mt-6">Loading venues...</p>}
-            {error && (
+          
+                      {error && (
                 <div className="mt-6 rounded-xl bg-red-50 p-4 text-danger" role="alert">
                     {error}
+                </div>
+            )}
+            {success && (
+                <div className="mt-6 rounded-xl bg-green-50 p-4 text-green-800" role="status">
+                    {success}
                 </div>
             )}
 
