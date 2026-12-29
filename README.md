@@ -51,6 +51,7 @@ This is my Project Exam 2 at Noroff.
 - Tailwind CSS
 - Noroff Holidaze API v2
 - Vercel
+- Prettier
 
 ## Getting Started
 
@@ -86,6 +87,8 @@ npm run dev
 npm run build
 npm run lint
 npm run preview
+npm run format
+npm run format:check
 ```
 
 ## Planning and design
