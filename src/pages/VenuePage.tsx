@@ -26,7 +26,7 @@ export default function VenuePage() {
         if (!id) return;
         getVenueById(id)
             .then((data) => setVenue(data))
-            .catch((err: Error) => setError(err.message))
+            .catch(() => setError('Venue not found.'))
             .finally(() => setIsLoading(false));
     }, [id]);
 
@@ -36,7 +36,8 @@ export default function VenuePage() {
 
     if (error || !venue) {
         return (
-            <div className="mx-auto max-w-7xl px-6 py-12">
+                <div className="mx-auto max-w-7xl px-6 py-12">
+                <title>Venue not found | Holidaze</title>
                 <div className="rounded-xl bg-red-50 p-4 text-danger" role="alert">
                     {error || 'Venue not found.'}
                 </div>
