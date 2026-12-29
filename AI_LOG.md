@@ -1,6 +1,6 @@
 # AI Log
 
-Date: 26.10 - 04.12
+Date: 26.10 - 29.12
 
 ## Tool used
 
@@ -32,7 +32,7 @@ Claude also explained the difference between Bootstrap and Tailwind CSS. I decid
 | 19 - 28 Nov    | README, image credits, test tools, a review of my files, deploying to Vercel and Lighthouse                                     | Wrote the README myself, simplified my code, fixed the build and layout shift. Lighthouse desktop: 99 / 100 / 100 / 100 |
 | 30 Nov         | Structure, a draft and language corrections for my reflection                                                                   | Edited the draft and added my own thoughts                                                                              |
 | 4 Dec          | A booking card on my profile page that was taller than the others, and feedback on my Figma style guide                         | Typed and tested the fix myself, and adjusted the style guide myself                                                    |
-
+| 29 Dec | Fixing feedback from my exam: venue not found message, success messages, delete confirmation, Prettier and loading venues with page and limit | Typed and tested each change myself |
 ## Compliance With AI Policy
 
 I reviewed the assignment's AI policy. I used AI for brainstorming, explaining concepts, code examples and drafting documentation that I reviewed and edited. I typed, adapted and tested all the code myself, and I can explain every part of it. All AI assistance received during the project is recorded in this log.
